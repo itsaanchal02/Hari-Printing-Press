@@ -91,7 +91,10 @@ let myReqs = [], allReqs = [], users = [];
 let unsubs = [];
 let pendingProfile = null;   // name + phone typed on the sign-up form, used before the profile doc is saved
 
-const catsWithItems = () => cats.map(c => ({...c, kind:'print', items: prods.filter(p => p.catId === c.id).sort((a, b) => (a.order || 0) - (b.order || 0))}));
+const dbCats = () => cats.map(c => ({...c, kind:'print', items: prods.filter(p => p.catId === c.id).sort((a, b) => (a.order || 0) - (b.order || 0))}));
+// Until the admin saves a catalogue, customers still see the starter categories and designs.
+const starterCats = () => STARTER.map((c, ci) => ({id:c.id, n:c.n, d:c.d, a:c.a, f:c.f, order:ci, kind:'print', items:c.items.map(([n, d], i) => ({id:c.id + '-' + i, catId:c.id, n, d, img:'', order:i}))}));
+const catsWithItems = () => cats.length ? dbCats() : (catLoaded ? starterCats() : []);
 const allSvc = () => [...catsWithItems(), ...TAX];
 const findSvc = id => allSvc().find(s => s.id === id);
 
@@ -395,7 +398,7 @@ function dash(listOnly) {
   $('hello').textContent = t('hello', {name: me.name});
   $('svcPick').innerHTML = allSvc().map(s => `<button type="button" data-id="${esc(s.id)}">${esc(L(s.n))}</button>`).join('');
   $('svcPick').querySelectorAll('button').forEach(b => b.onclick = () => setSvc(b.dataset.id));
-  setSvc(pick && findSvc(pick) ? pick : (findSvc(cur) ? cur : (cats[0]?.id || TAX[0].id)));
+  setSvc(pick && findSvc(pick) ? pick : (findSvc(cur) ? cur : (catsWithItems()[0]?.id || TAX[0].id)));
   if (pick && pickProd) { curProd = pickProd; showPicked(); } pick = ''; pickProd = '';
   if (!$('rPhone').value) $('rPhone').value = me.phone || '';
   $('rDate').min = today();
@@ -500,7 +503,7 @@ $('seedBtn').onclick = async () => {
 $('seedHide').onclick = () => { try { localStorage.setItem('hpp-seed-hide', '1'); } catch (e) {} $('seedBox').hidden = true; };
 
 function catAdmin() {
-  $('cBody').innerHTML = catsWithItems().map(c => `<div class="box cbox"><div class="chd"><span class="th" style="background:${BG[c.a] || BG.gen}">${ART[c.a] || ART.gen}</span><div><h3>${esc(L(c.n))}</h3><span class="note">${esc(L(c.d))} · ${c.items.length} ${esc(t('products'))}</span></div><button class="x" data-del="${esc(c.id)}">${esc(t('rm_cat'))}</button></div>
+  $('cBody').innerHTML = dbCats().map(c => `<div class="box cbox"><div class="chd"><span class="th" style="background:${BG[c.a] || BG.gen}">${ART[c.a] || ART.gen}</span><div><h3>${esc(L(c.n))}</h3><span class="note">${esc(L(c.d))} · ${c.items.length} ${esc(t('products'))}</span></div><button class="x" data-del="${esc(c.id)}">${esc(t('rm_cat'))}</button></div>
     <div class="plist">${c.items.map(p => `<div class="pi"><span class="im" style="background:${BG[c.a] || BG.gen}">${thumb(p, c)}</span><div><b>${esc(L(p.n))}</b><span>${esc(L(p.d))}</span></div><button class="x" data-pdel="${esc(p.id)}">${esc(t('remove'))}</button></div>`).join('') || `<p class="note" style="margin:0">${esc(t('no_prod'))}</p>`}</div>
     <form class="padd" data-cat="${esc(c.id)}"><input name="pn" placeholder="${esc(t('p_name_ph'))}"><input name="pd" placeholder="${esc(t('p_desc_ph'))}"><input name="img" type="file" accept="image/*" aria-label="Photo"><button type="submit">${esc(t('add_prod'))}</button></form></div>`).join('');
 }
