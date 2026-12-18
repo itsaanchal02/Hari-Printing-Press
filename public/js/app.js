@@ -1,6 +1,6 @@
 // Hari Printing Press — live app (Firebase Auth + Firestore)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, createUserWithEmailAndPassword,
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, getAdditionalUserInfo, deleteUser, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot,
   serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -109,7 +109,10 @@ function refresh() {
 }
 
 /* ---------- auth state ---------- */
-onAuthStateChanged(auth, async user => {
+// While a Google sign-in is being checked (exists / not exists), hold the normal auth handling.
+let authBusy = false; try { authBusy = !!sessionStorage.getItem('hpp-g-mode'); } catch (e) {}
+onAuthStateChanged(auth, user => { if (!authBusy) handleAuth(user); });
+async function handleAuth(user) {
   unsubs.forEach(u => u()); unsubs = []; myReqs = []; allReqs = []; users = [];
   if (!user) { me = null; authReady = true; route(); return; }
   const isAdm = user.emailVerified && ADMIN_EMAILS.includes((user.email || '').toLowerCase());
@@ -128,7 +131,7 @@ onAuthStateChanged(auth, async user => {
   if (!isAdm && !me.phone) location.hash = 'profile';
   else if (h === 'login' || h === 'signup' || h === 'profile') location.hash = isAdm ? 'admin' : 'dashboard';
   else route();
-});
+}
 
 /* ---------- shop info ---------- */
 const waNum = x => { const d = String(x || '').replace(/\D/g, ''); return d.length === 10 ? '91' + d : d; };
@@ -239,13 +242,35 @@ const authErr = e => { const c = e?.code || '';
 const okPhone = p => p.replace(/\D/g, '').length >= 10;
 $('tLogin').onclick = () => location.hash = 'login'; $('tSignup').onclick = () => location.hash = 'signup';
 const gProvider = new GoogleAuthProvider(); gProvider.setCustomParameters({prompt: 'select_account'});
-$('gBtn').onclick = async () => { $('aErr').textContent = '';
-  try { await signInWithPopup(auth, gProvider); }
+// Login with Google needs an existing account; Sign up with Google needs a new one.
+async function checkGoogle(cred, gmode) {
+  const u = cred.user, isAdm = u.emailVerified && ADMIN_EMAILS.includes((u.email || '').toLowerCase());
+  let exists = false; try { exists = (await getDoc(doc(db, 'users', u.uid))).exists(); } catch (e) {}
+  const isNew = getAdditionalUserInfo(cred)?.isNewUser;
+  if (gmode === 'signup' && (exists || isAdm)) { await signOut(auth); return 'e_g_exists'; }
+  if (gmode === 'login' && !exists && !isAdm) { if (isNew) { try { await deleteUser(u); } catch (e) { await signOut(auth); } } else await signOut(auth); return 'e_g_none'; }
+  return '';
+}
+async function finishGoogle(err) {
+  authBusy = false; try { sessionStorage.removeItem('hpp-g-mode'); } catch (e) {}
+  if (err) { me = null; if (!/^#(login|signup)$/.test(location.hash)) location.hash = mode; else route(); setTimeout(() => $('aErr').textContent = t(err), 0); return; }
+  await handleAuth(auth.currentUser);
+}
+$('gBtn').onclick = async () => { $('aErr').textContent = ''; const gmode = mode;
+  authBusy = true;
+  try { const cred = await signInWithPopup(auth, gProvider); await finishGoogle(await checkGoogle(cred, gmode)); }
   catch (e) { console.error('Google sign-in failed:', e?.code, e);
     // some phones and in-app browsers block popups: fall back to a full-page redirect
-    if (/popup-blocked|operation-not-supported-in-this-environment/.test(e?.code || '')) { try { await signInWithRedirect(auth, gProvider); return; } catch (e2) { e = e2; } }
-    $('aErr').textContent = authErr(e); } };
-getRedirectResult(auth).catch(e => { console.error('Google redirect sign-in failed:', e?.code, e); $('aErr').textContent = authErr(e); });
+    if (/popup-blocked|operation-not-supported-in-this-environment/.test(e?.code || '')) {
+      try { sessionStorage.setItem('hpp-g-mode', gmode); await signInWithRedirect(auth, gProvider); return; } catch (e2) { e = e2; } }
+    authBusy = false; try { sessionStorage.removeItem('hpp-g-mode'); } catch (x) {}
+    $('aErr').textContent = authErr(e); if (auth.currentUser && !me) handleAuth(auth.currentUser); } };
+getRedirectResult(auth).then(async cred => {
+  let gmode = ''; try { gmode = sessionStorage.getItem('hpp-g-mode') || ''; } catch (e) {}
+  if (!gmode) return;
+  if (!cred) { await finishGoogle(''); return; }
+  await finishGoogle(await checkGoogle(cred, gmode));
+}).catch(e => { console.error('Google redirect sign-in failed:', e?.code, e); authBusy = false; try { sessionStorage.removeItem('hpp-g-mode'); } catch (x) {} $('aErr').textContent = authErr(e); handleAuth(auth.currentUser); });
 $('forgot').onclick = async () => { const email = $('aEmail').value.trim(); if (!email) { $('aErr').textContent = t('e_reset'); return; }
   try { await sendPasswordResetEmail(auth, email); toast(t('reset_sent')); } catch (e) { $('aErr').textContent = authErr(e); } };
 $('authForm').addEventListener('submit', async e => { e.preventDefault();
