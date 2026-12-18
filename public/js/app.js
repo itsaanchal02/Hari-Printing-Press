@@ -1,6 +1,6 @@
 // Hari Printing Press — live app (Firebase Auth + Firestore)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword,
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot,
   serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -195,10 +195,20 @@ const authErr = e => { const c = e?.code || '';
   if (c.includes('email-already-in-use')) return t('e_exists');
   if (c.includes('weak-password')) return t('e_weak');
   if (c.includes('popup-closed') || c.includes('cancelled-popup')) return t('e_popup');
-  return t('e_generic'); };
+  if (c.includes('operation-not-allowed')) return t('e_provider');
+  if (c.includes('unauthorized-domain')) return t('e_domain');
+  if (c.includes('network-request-failed')) return t('e_net');
+  return t('e_generic') + (c ? ' (' + c + ')' : ''); };
 const okPhone = p => p.replace(/\D/g, '').length >= 10;
 $('tLogin').onclick = () => location.hash = 'login'; $('tSignup').onclick = () => location.hash = 'signup';
-$('gBtn').onclick = async () => { $('aErr').textContent = ''; try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { $('aErr').textContent = authErr(e); } };
+const gProvider = new GoogleAuthProvider(); gProvider.setCustomParameters({prompt: 'select_account'});
+$('gBtn').onclick = async () => { $('aErr').textContent = '';
+  try { await signInWithPopup(auth, gProvider); }
+  catch (e) { console.error('Google sign-in failed:', e?.code, e);
+    // some phones and in-app browsers block popups: fall back to a full-page redirect
+    if (/popup-blocked|operation-not-supported-in-this-environment/.test(e?.code || '')) { try { await signInWithRedirect(auth, gProvider); return; } catch (e2) { e = e2; } }
+    $('aErr').textContent = authErr(e); } };
+getRedirectResult(auth).catch(e => { console.error('Google redirect sign-in failed:', e?.code, e); $('aErr').textContent = authErr(e); });
 $('forgot').onclick = async () => { const email = $('aEmail').value.trim(); if (!email) { $('aErr').textContent = t('e_reset'); return; }
   try { await sendPasswordResetEmail(auth, email); toast(t('reset_sent')); } catch (e) { $('aErr').textContent = authErr(e); } };
 $('authForm').addEventListener('submit', async e => { e.preventDefault();
@@ -218,7 +228,7 @@ $('authForm').addEventListener('submit', async e => { e.preventDefault();
       await signInWithEmailAndPassword(auth, email, pass);
     }
     $('authForm').reset();
-  } catch (err) { $('aErr').textContent = authErr(err); }
+  } catch (err) { console.error('Email auth failed:', err?.code, err); $('aErr').textContent = authErr(err); }
   finally { $('aBtn').disabled = false; }
 });
 $('profForm').addEventListener('submit', async e => { e.preventDefault();
