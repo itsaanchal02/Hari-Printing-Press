@@ -45,6 +45,11 @@ window.I18N = {
     i_owner:'Owner name', i_wa:'WhatsApp number', i_about_en:'About us (English)', i_about_hi:'About us (Hindi)', i_pay:'Payment methods', i_oimg:'Owner photo', i_simg:'Shop photo',
     save:'Save', rm_img:'Remove photos', saved:'Saved — now showing on the website.', img_rm:'Photos removed.',
     f_links:'Quick links', f_how:'How to order', f_contact:'Contact',
+    google:'Continue with Google', or:'or with email', forgot:'Forgot password?', reset_sent:'Password reset link sent to your email.', e_reset:'Type your email above first, then tap Forgot password.',
+    pr_kick:'One last step', pr_h:'Your name and mobile number', pr_p:'We need your mobile number to call you about your orders.', pr_btn:'Save and continue',
+    loading:'Loading…', e_phone10:'Please enter a valid mobile number (at least 10 digits)', e_weak:'Password must be at least 6 characters', e_generic:'Something went wrong. Please try again.', e_popup:'Google sign-in was closed. Please try again.', sending:'Sending…',
+    seed_h:'Catalogue is empty', seed_p:'Load the starter catalogue (wedding card PDF, pamphlet, visiting card, bill book with sample designs) and shop details. You can edit or remove everything later.', seed_btn:'Load starter catalogue', seeded:'Starter catalogue loaded.',
+    e_img:'This photo is too large. Please choose a smaller one.',
     st:['New','Spoke to customer','In progress','Ready','Delivered / done'],
     papers:['Not sure — please suggest','Normal paper','Art paper (glossy)','Card sheet (thick)','Carbonless / duplicate','PDF only (no print)'],
     tasks:['GST registration','GST return (monthly/quarterly)','ITR filing','Something else — write in details']
@@ -93,6 +98,11 @@ window.I18N = {
     i_owner:'मालिक का नाम', i_wa:'WhatsApp नंबर', i_about_en:'हमारे बारे में (English)', i_about_hi:'हमारे बारे में (हिंदी)', i_pay:'पेमेंट के तरीके', i_oimg:'मालिक की फ़ोटो', i_simg:'दुकान की फ़ोटो',
     save:'सेव करें', rm_img:'फ़ोटो हटाएँ', saved:'सेव हो गया — वेबसाइट पर दिख रहा है।', img_rm:'फ़ोटो हटा दी गईं।',
     f_links:'लिंक', f_how:'ऑर्डर कैसे करें', f_contact:'संपर्क',
+    google:'Google से जारी रखें', or:'या ईमेल से', forgot:'पासवर्ड भूल गए?', reset_sent:'पासवर्ड बदलने का लिंक आपके ईमेल पर भेज दिया गया है।', e_reset:'पहले ऊपर अपना ईमेल लिखें, फिर "पासवर्ड भूल गए" दबाएँ।',
+    pr_kick:'बस एक आख़िरी कदम', pr_h:'आपका नाम और मोबाइल नंबर', pr_p:'ऑर्डर के बारे में कॉल करने के लिए हमें आपका मोबाइल नंबर चाहिए।', pr_btn:'सेव करें और आगे बढ़ें',
+    loading:'लोड हो रहा है…', e_phone10:'सही मोबाइल नंबर भरें (कम से कम 10 अंक)', e_weak:'पासवर्ड कम से कम 6 अक्षर का होना चाहिए', e_generic:'कुछ गड़बड़ हो गई। फिर से कोशिश करें।', e_popup:'Google लॉगिन बंद हो गया। फिर से कोशिश करें।', sending:'भेजा जा रहा है…',
+    seed_h:'कैटलॉग ख़ाली है', seed_p:'शुरुआती कैटलॉग (शादी कार्ड PDF, पैम्फलेट, विज़िटिंग कार्ड, बिल बुक सैंपल डिज़ाइन के साथ) और दुकान की जानकारी लोड करें। बाद में सब बदल या हटा सकते हैं।', seed_btn:'शुरुआती कैटलॉग लोड करें', seeded:'शुरुआती कैटलॉग लोड हो गया।',
+    e_img:'यह फ़ोटो बहुत बड़ी है। छोटी फ़ोटो चुनें।',
     st:['नई','बात हो गई','काम चालू','तैयार','डिलीवर / पूरा'],
     papers:['पता नहीं — आप बताइए','नॉर्मल पेपर','आर्ट पेपर (ग्लॉसी)','कार्ड शीट (मोटा)','कार्बनलेस / डुप्लीकेट','सिर्फ़ PDF (प्रिंट नहीं)'],
     tasks:['GST रजिस्ट्रेशन','GST रिटर्न (मासिक/तिमाही)','ITR फाइलिंग','कुछ और — डिटेल में लिखें']

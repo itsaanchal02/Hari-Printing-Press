@@ -1,35 +1,46 @@
 # Hari Printing Press — Website
 
 Website for **Hari Printing Press**, Samalkha (Panipat), Haryana. Owner: Sanjay Kumar.
+Runs on **Firebase** (Authentication + Firestore + Hosting), all on the free plan.
 
 ## Features
 - **Home:** hero, catalogue, GST/ITR services, how-to-order steps, About, contact with Google Maps link, and a floating WhatsApp button
-- **Language switch:** English by default, Hindi with one click (all text is in `js/i18n.js`)
-- **Catalogue:** categories → products/designs. The admin adds and removes them, with photos
-- **Login / Sign up:** two roles, **customer** and **admin**
-- **Customer:** sends order requests **without prices** (printing or GST/ITR) and tracks status
-- **Admin panel:** all requests with status updates, customer list, catalogue editor, shop details editor (owner, phone, hours, address, photos)
+- **Language switch:** English by default, Hindi with one click (all text is in `public/js/i18n.js`)
+- **Login:** "Continue with Google" or email + password. Every customer must give a mobile number
+- **Customer:** sends order requests **without prices** (printing or GST/ITR) and tracks status live
+- **Admin panel:** all requests live, with call/WhatsApp links and status updates; customer list; catalogue editor (categories, products with photos); shop details editor
 
 ## Files
 ```
-index.html      page structure
-css/style.css   design
-js/i18n.js      English + Hindi text
-js/app.js       app logic (demo data stored in the browser)
+public/index.html              page structure
+public/css/style.css           design
+public/js/i18n.js              English + Hindi text
+public/js/app.js               app logic (Firebase)
+public/js/firebase-config.js   Firebase project config + admin email
+firestore.rules                who can read/write what
+firebase.json, .firebaserc     Firebase Hosting setup
 ```
 
-## Run locally
-Open `index.html` in a browser, or run:
-```
-npx serve .
-```
-Demo admin login: `admin@hari.in` / `admin123`
+## Admin
+Admin = `aanchal.goel143@gmail.com`, and must log in with **Continue with Google**.
+To change the admin, edit the email in **both** `public/js/firebase-config.js` and `firestore.rules`, then deploy again.
 
-## Current status: demo
-Data is saved only in the visitor's own browser (localStorage), so a customer's request does **not** reach the admin yet.
+On the first admin login, press **Load starter catalogue** to fill the catalogue and shop details.
 
-## Next step: go live with Firebase
-1. Create a Firebase project and enable **Authentication** (Email/Password), **Firestore**, **Storage** and **Hosting**
-2. Replace the `db` load/save code in `js/app.js` with Firestore reads and writes
-3. Add security rules so a customer sees only their own requests, and only the admin sees everything
-4. Deploy with `firebase deploy`
+## Deploy (first time)
+Needs [Node.js](https://nodejs.org) installed.
+```
+npm install -g firebase-tools
+firebase login
+firebase deploy
+```
+The site goes live at **https://hari-printing-press.web.app**.
+
+## Deploy (after any change)
+```
+firebase deploy
+```
+
+## Notes
+- Photos are shrunk in the browser and saved inside Firestore, so Cloud Storage (paid Blaze plan) is not needed.
+- Customers send GST/ITR documents on WhatsApp; the request only records the file names.

@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// Hari Printing Press — who can read and write what.
+// Admin = the emails below, signed in with Google (verified email).
+// Keep this list the same as ADMIN_EMAILS in public/js/firebase-config.js.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['aanchal.goel143@gmail.com'];
+    }
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    // Public content: anyone can read, only admin can change.
+    match /catalog/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /products/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    // Customer profiles: each person reads/writes only their own; admin reads all.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'joined'])
+        && str(request.resource.data.name, 80) && request.resource.data.name.size() > 0
+        && str(request.resource.data.phone, 20) && request.resource.data.phone.size() >= 10;
+      allow delete: if isAdmin();
+    }
+
+    // Order requests: customer creates and reads own; only admin changes status.
+    match /requests/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.st == 0
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'svc', 'prod', 'kind', 'qty', 'size', 'paper', 'date', 'task', 'period', 'desc', 'file', 'phone', 'st', 'at', 'createdAt'])
+        && str(request.resource.data.phone, 20)
+        && str(request.resource.data.desc, 2000);
+      allow update, delete: if isAdmin();
+    }
+  }
+}
