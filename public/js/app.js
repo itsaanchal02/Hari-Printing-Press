@@ -39,9 +39,12 @@ const ART = {
  bill:'<svg viewBox="0 0 120 150"><rect x="4" y="8" width="112" height="142" rx="6" fill="#0077b6"/><rect x="10" y="2" width="104" height="140" rx="4" fill="#fff"/><text x="18" y="22" font-family="Baloo 2" font-weight="800" font-size="13" fill="#1d1320">BILL</text><text x="72" y="22" font-family="Hind" font-weight="700" font-size="10" fill="#c2185b">No. 0047</text><g stroke="#d7cbdc" stroke-width="1.5"><line x1="18" y1="34" x2="106" y2="34"/><line x1="18" y1="50" x2="106" y2="50"/><line x1="18" y1="66" x2="106" y2="66"/><line x1="18" y1="82" x2="106" y2="82"/><line x1="18" y1="98" x2="106" y2="98"/><line x1="80" y1="34" x2="80" y2="110"/></g><rect x="18" y="114" width="88" height="14" rx="3" fill="#ffc928"/></svg>',
  gst:'<svg viewBox="0 0 80 100"><rect width="70" height="92" x="5" y="4" rx="6" fill="#e8f3fa"/><rect x="14" y="16" width="34" height="18" rx="4" fill="#0077b6"/><text x="31" y="29" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="12" fill="#fff">GST</text><rect x="14" y="44" width="50" height="5" rx="2" fill="#9cc7e0"/><rect x="14" y="54" width="40" height="5" rx="2" fill="#9cc7e0"/><rect x="14" y="64" width="46" height="5" rx="2" fill="#9cc7e0"/><circle cx="60" cy="80" r="13" fill="#ffc928"/><path d="M54 80 l4 4 l8 -8" stroke="#1d1320" stroke-width="3" fill="none"/></svg>',
  itr:'<svg viewBox="0 0 80 100"><rect width="70" height="92" x="5" y="4" rx="6" fill="#e8f3fa"/><rect x="14" y="16" width="34" height="18" rx="4" fill="#c2185b"/><text x="31" y="29" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="12" fill="#fff">ITR</text><rect x="14" y="44" width="50" height="5" rx="2" fill="#9cc7e0"/><rect x="14" y="54" width="40" height="5" rx="2" fill="#9cc7e0"/><rect x="14" y="64" width="46" height="5" rx="2" fill="#9cc7e0"/><circle cx="60" cy="80" r="13" fill="#ffc928"/><text x="60" y="86" text-anchor="middle" font-family="Hind" font-weight="700" font-size="16" fill="#1d1320">₹</text></svg>',
+ stamp:'<svg viewBox="0 0 120 140"><rect x="30" y="6" width="60" height="44" rx="10" fill="#d81b60"/><rect x="44" y="16" width="32" height="6" rx="3" fill="#ffffff88"/><rect x="50" y="50" width="20" height="26" fill="#9c0f47"/><rect x="18" y="76" width="84" height="22" rx="5" fill="#12101c"/><rect x="10" y="108" width="100" height="28" rx="4" fill="#fff" stroke="#e3dfe8"/><text x="60" y="127" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="11" fill="#2a4bd8">APPROVED ✓</text></svg>',
+ proj:'<svg viewBox="0 0 110 145"><rect x="10" y="6" width="92" height="134" rx="5" fill="#0d6e6e"/><g fill="#cfd8dc"><rect x="4" y="14" width="14" height="6" rx="3"/><rect x="4" y="28" width="14" height="6" rx="3"/><rect x="4" y="42" width="14" height="6" rx="3"/><rect x="4" y="56" width="14" height="6" rx="3"/><rect x="4" y="70" width="14" height="6" rx="3"/><rect x="4" y="84" width="14" height="6" rx="3"/><rect x="4" y="98" width="14" height="6" rx="3"/><rect x="4" y="112" width="14" height="6" rx="3"/><rect x="4" y="126" width="14" height="6" rx="3"/></g><rect x="30" y="26" width="60" height="34" rx="3" fill="#fff"/><rect x="36" y="34" width="44" height="5" rx="2" fill="#12101c"/><rect x="36" y="44" width="30" height="4" rx="2" fill="#0d6e6e"/><rect x="30" y="72" width="60" height="4" rx="2" fill="#ffffff66"/><rect x="30" y="82" width="46" height="4" rx="2" fill="#ffffff66"/><text x="60" y="122" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="10" fill="#fff">PROJECT</text></svg>',
+ cons:'<svg viewBox="0 0 80 100"><rect width="70" height="92" x="5" y="4" rx="6" fill="#f3ecff"/><circle cx="40" cy="34" r="13" fill="#7b2ff7"/><path d="M18 74c0-13 10-20 22-20s22 7 22 20z" fill="#7b2ff7"/><circle cx="60" cy="80" r="13" fill="#ffc928"/><text x="60" y="86" text-anchor="middle" font-family="Hind" font-weight="700" font-size="16" fill="#1d1320">₹</text></svg>',
  gen:'<svg viewBox="0 0 110 140"><rect width="110" height="140" rx="6" fill="#fff"/><rect x="12" y="14" width="56" height="10" rx="4" fill="#1d1320"/><rect x="12" y="34" width="86" height="40" rx="4" fill="#c2185b"/><rect x="12" y="86" width="80" height="6" rx="3" fill="#d7cbdc"/><rect x="12" y="98" width="64" height="6" rx="3" fill="#d7cbdc"/></svg>'
 };
-const BG = {wed:'#ffe2ec',pam:'#fff3c4',vis:'#e2d8f0',bill:'#d8ecf7',gen:'#f1e6ee'};
+const BG = {wed:'#ffe2ec',pam:'#fff3c4',vis:'#e2d8f0',bill:'#d8ecf7',stamp:'#fde8f0',proj:'#dff3f1',gen:'#f1e6ee'};
 const STC = ['#c2185b','#0077b6','#7a4dd6','#c48a00','#1a8a52'];
 
 /* ---------- fixed services + starter data ---------- */
@@ -50,7 +53,9 @@ const TAX = [
  {id:'t0', kind:'tax', a:'gst', n:B('GST filing','GST फाइलिंग'), d:B('From registration to every monthly/quarterly return.','रजिस्ट्रेशन से लेकर हर महीने/तिमाही का रिटर्न।'),
   f:[B('GST registration','GST रजिस्ट्रेशन'),B('GSTR-1, GSTR-3B returns','GSTR-1, GSTR-3B रिटर्न'),B('Bills and accounts check','बिल और हिसाब की जाँच')]},
  {id:'t1', kind:'tax', a:'itr', n:B('Income Tax (ITR) filing','इनकम टैक्स (ITR) फाइलिंग'), d:B('Salaried, shop or business — ITR for everyone.','नौकरी, दुकान या बिज़नेस — सबका ITR।'),
-  f:[B('ITR-1 to ITR-4','ITR-1 से ITR-4 तक'),B('Help with refunds','रिफ़ंड में मदद'),B('Advice if a notice arrives','नोटिस आए तो सलाह')]}
+  f:[B('ITR-1 to ITR-4','ITR-1 से ITR-4 तक'),B('Help with refunds','रिफ़ंड में मदद'),B('Advice if a notice arrives','नोटिस आए तो सलाह')]},
+ {id:'t2', kind:'tax', a:'cons', n:B('Tax consultant','टैक्स सलाहकार'), d:B('Talk to us before you file — GST, income tax and business tax questions answered.','फाइल करने से पहले बात कीजिए — GST, इनकम टैक्स और बिज़नेस टैक्स के सवालों के जवाब।'),
+  f:[B('GST and income tax advice','GST और इनकम टैक्स की सलाह'),B('Help choosing the right ITR form or GST scheme','सही ITR फ़ॉर्म या GST स्कीम चुनने में मदद'),B('Replies to tax notices','टैक्स नोटिस का जवाब')]}
 ];
 const DEFAULT_INFO = {owner:'Sanjay Kumar', phone:'+91 94163 88827', wa:'+91 94163 88827', time:'Daily, 9 AM – 8 PM',
   addr:'Behind S L Complex, near Old Bus Stand, Baag Walla Mohalla, Samalkha, Panipat, Haryana 132101',
@@ -69,7 +74,13 @@ const STARTER = [
    items:[[B('Simple matt card','सिंपल मैट कार्ड'),B('Clean and economical','साफ़ और किफ़ायती')],[B('Glossy double side','ग्लॉसी डबल साइड'),B('Colourful, with photo','रंगीन, फ़ोटो के साथ')],[B('Premium thick card','प्रीमियम मोटा कार्ड'),B('Textured paper','टेक्सचर्ड पेपर')]]},
   {id:'billbook', a:'bill', n:B('Bill book','बिल बुक'), d:B('Reliable bill books for shops and businesses.','दुकान और बिज़नेस के लिए पक्की बिल बुक।'),
    f:[B('Duplicate / triplicate','डुप्लीकेट / ट्रिप्लीकेट'),B('With numbering','नंबरिंग के साथ'),B('GST bill format too','GST बिल फ़ॉर्मेट भी')],
-   items:[[B('Simple bill book','सिंपल बिल बुक'),B('Duplicate, A5','डुप्लीकेट, A5')],[B('GST invoice book','GST इनवॉइस बुक'),B('With GST number and tax columns','GST नंबर और टैक्स कॉलम के साथ')],[B('Challan / receipt book','चालान / रसीद बुक'),B('Triplicate, numbered','ट्रिप्लीकेट, नंबरिंग')]]}
+   items:[[B('Simple bill book','सिंपल बिल बुक'),B('Duplicate, A5','डुप्लीकेट, A5')],[B('GST invoice book','GST इनवॉइस बुक'),B('With GST number and tax columns','GST नंबर और टैक्स कॉलम के साथ')],[B('Challan / receipt book','चालान / रसीद बुक'),B('Triplicate, numbered','ट्रिप्लीकेट, नंबरिंग')]]},
+  {id:'stamp', a:'stamp', n:B('Instant digital stamp','तुरंत डिजिटल स्टैम्प'), d:B('Your stamp, ready in 5 minutes.','आपका स्टैम्प, 5 मिनट में तैयार।'),
+   f:[B('Ready in 5 minutes','5 मिनट में तैयार'),B('Name, address, signature or logo','नाम, पता, साइन या लोगो'),B('Self-inking','अपने-आप स्याही वाला')],
+   items:[[B('Name & address stamp','नाम और पते का स्टैम्प'),B('For shops and offices','दुकान और ऑफ़िस के लिए')],[B('Signature stamp','साइन स्टैम्प'),B('Your signature, exact copy','आपका साइन, हूबहू')],[B('Logo / seal stamp','लोगो / सील स्टैम्प'),B('Round or rectangle','गोल या चौकोर')]]},
+  {id:'project', a:'proj', n:B('Project file binding','प्रोजेक्ट फ़ाइल बाइंडिंग'), d:B('College and school project files, printed and bound.','कॉलेज और स्कूल की प्रोजेक्ट फ़ाइलें, प्रिंट और बाइंडिंग।'),
+   f:[B('Spiral and hard binding','स्पाइरल और हार्ड बाइंडिंग'),B('Printing with cover page','कवर पेज के साथ प्रिंटिंग'),B('For college and school projects','कॉलेज और स्कूल प्रोजेक्ट के लिए')],
+   items:[[B('Spiral binding','स्पाइरल बाइंडिंग'),B('Clear cover, any size','पारदर्शी कवर, कोई भी साइज़')],[B('Hard binding','हार्ड बाइंडिंग'),B('For final project reports','फ़ाइनल प्रोजेक्ट रिपोर्ट के लिए')],[B('Print + bind','प्रिंट + बाइंडिंग'),B('Bring a PDF, take the file','PDF लाइए, फ़ाइल ले जाइए')]]}
 ];
 
 /* ---------- live state ---------- */
@@ -86,7 +97,8 @@ const findSvc = id => allSvc().find(s => s.id === id);
 
 onSnapshot(collection(db, 'catalog'), s => { cats = s.docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => (a.order || 0) - (b.order || 0)); catLoaded = true; refresh(); });
 onSnapshot(collection(db, 'products'), s => { prods = s.docs.map(d => ({id:d.id, ...d.data()})); refresh(); });
-onSnapshot(doc(db, 'settings', 'shop'), s => { info = {...DEFAULT_INFO, ...(s.exists() ? s.data() : {})}; renderInfo(); });
+let infoSaved = false;
+onSnapshot(doc(db, 'settings', 'shop'), s => { infoSaved = s.exists(); info = {...DEFAULT_INFO, ...(s.exists() ? s.data() : {})}; renderInfo(); });
 
 function refresh() {
   const h = location.hash.slice(1) || 'home';
@@ -119,13 +131,14 @@ onAuthStateChanged(auth, async user => {
 });
 
 /* ---------- shop info ---------- */
+const waNum = x => { const d = String(x || '').replace(/\D/g, ''); return d.length === 10 ? '91' + d : d; };
 function renderInfo() {
   const i = info, dig = x => String(x || '').replace(/\D/g, '');
   $('iStripPhone').textContent = $('iFoot').textContent = $('iPhone').textContent = i.phone;
   $('iStripTime').textContent = $('iTime').textContent = $('iFootTime').textContent = i.time;
   $('iOwner').textContent = i.owner; $('iAbout').textContent = L(i.about); $('iAddr').textContent = $('iFootAddr').textContent = i.addr;
-  $('iPay').textContent = $('iPayTx').textContent = i.pay;
-  $('iPhone').href = 'tel:+' + dig(i.phone); $('iWa').href = $('waFloat').href = 'https://wa.me/' + dig(i.wa);
+  $('iPay').textContent = i.pay;
+  $('iPhone').href = 'tel:+' + dig(i.phone); $('iWa').href = $('waFloat').href = 'https://wa.me/' + waNum(i.wa) + '?text=' + encodeURIComponent(t('wa_text'));
   const av = $('iAv'); av.textContent = '';
   if (i.ownerImg) { const im = new Image(); im.src = i.ownerImg; im.alt = i.owner; av.append(im); }
   else av.textContent = String(i.owner || '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
@@ -162,7 +175,7 @@ function home() {
 function home2() { quickOptions(); }
 function prodPage(c) {
   $('pTitle').textContent = L(c.n); $('pDesc').textContent = L(c.d) + ' ' + t('p_desc');
-  $('pGrid').innerHTML = c.items.map(p => `<div class="pc"><div class="im" style="background:${BG[c.a] || BG.gen}">${thumb(p, c)}</div><div class="tx"><h3>${esc(L(p.n))}</h3><p>${esc(L(p.d))}</p><button data-svc="${esc(c.id)}" data-prod="${esc(p.id)}">${esc(t('want'))}</button></div></div>`).join('')
+  $('pGrid').innerHTML = c.items.map(p => `<div class="pc"><div class="im" style="background:${BG[c.a] || BG.gen}">${thumb(p, c)}</div><div class="tx"><h3>${esc(L(p.n))}</h3><p>${esc(L(p.d))}</p><div class="pbtns"><button data-svc="${esc(c.id)}" data-prod="${esc(p.id)}">${esc(t('want'))}</button><a class="btn ghost wab" href="https://wa.me/${waNum(info.wa)}?text=${encodeURIComponent(t('wa_prod', {d: L(p.n), c: L(c.n)}))}" target="_blank" rel="noopener">${esc(t('wa_btn'))}</a></div></div></div>`).join('')
     + `<div class="pc" style="justify-content:center;padding:20px;text-align:center"><h3>${esc(t('custom_h'))}</h3><p>${esc(t('custom_p'))}</p><button class="ghost" data-svc="${esc(c.id)}">${esc(t('custom_btn'))}</button></div>`;
 }
 
@@ -323,7 +336,7 @@ $('qForm').addEventListener('submit', async e => { e.preventDefault();
   const p = prodOf(s.id, qProd), qty = +$('qQty').value || 0;
   const r = {uid: me && !me.admin ? me.uid : 'guest', guest: !(me && !me.admin), name: name.slice(0, 80), email: me?.email || '', svc: s.n, prod: tax || !p ? '' : p.n, kind: tax ? 'tax' : 'print',
     desc: $('qDesc').value.trim().slice(0, 2000), file: '', phone: phone.slice(0, 20), st: 0, at: today(), createdAt: serverTimestamp()};
-  if (tax) Object.assign(r, {task: 3, period: ''}); else Object.assign(r, {qty, size: '', paper: 0, date: $('qDate').value});
+  if (tax) Object.assign(r, {task: s.id === 't2' ? 4 : 3, period: ''}); else Object.assign(r, {qty, size: '', paper: 0, date: $('qDate').value});
   const btn = $('qBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = t('sending');
   try {
     await addDoc(collection(db, 'requests'), r);
@@ -337,7 +350,8 @@ $('qForm').addEventListener('submit', async e => { e.preventDefault();
 let atab = 'reqs';
 document.querySelectorAll('.atabs button').forEach(b => b.onclick = () => { atab = b.dataset.t; document.querySelectorAll('.atabs button').forEach(x => x.classList.toggle('on', x === b)); admin(); });
 function admin() {
-  $('seedBox').hidden = !(catLoaded && !cats.length);
+  let hid = false; try { hid = localStorage.getItem('hpp-seed-hide') === '1'; } catch (e) {}
+  $('seedBox').hidden = hid || !(catLoaded && STARTER.some(c => !cats.find(x => x.id === c.id)));
   const n = s => allReqs.filter(r => r.st === s).length;
   const k = [[t('k_new'), n(0), '#c2185b'], [t('k_prog'), n(1) + n(2), '#0077b6'], [t('k_ready'), n(3), '#c48a00'], [t('k_cust'), users.length, '#1d1320']];
   $('kpis').innerHTML = k.map(([x, v, c]) => `<div class="kpi"><b>${v}</b><span><i style="background:${c}"></i>${esc(x)}</span></div>`).join('');
@@ -363,16 +377,17 @@ $('aBody').addEventListener('change', async e => { const s = e.target.closest('s
 $('seedBtn').onclick = async () => {
   $('seedBtn').disabled = true;
   try {
-    const b = writeBatch(db);
-    STARTER.forEach((c, ci) => {
-      b.set(doc(db, 'catalog', c.id), {n:c.n, d:c.d, a:c.a, f:c.f, order:ci});
+    const b = writeBatch(db), base = cats.length;
+    STARTER.filter(c => !cats.find(x => x.id === c.id)).forEach((c, ci) => {
+      b.set(doc(db, 'catalog', c.id), {n:c.n, d:c.d, a:c.a, f:c.f, order:base + ci});
       c.items.forEach(([n, d], i) => b.set(doc(db, 'products', c.id + '-' + i), {catId:c.id, n, d, img:'', order:i}));
     });
-    b.set(doc(db, 'settings', 'shop'), DEFAULT_INFO, {merge:true});
+    if (!infoSaved) b.set(doc(db, 'settings', 'shop'), DEFAULT_INFO);
     await b.commit(); toast(t('seeded'));
   } catch (err) { toast(t('e_generic')); }
   $('seedBtn').disabled = false;
 };
+$('seedHide').onclick = () => { try { localStorage.setItem('hpp-seed-hide', '1'); } catch (e) {} $('seedBox').hidden = true; };
 
 function catAdmin() {
   $('cBody').innerHTML = catsWithItems().map(c => `<div class="box cbox"><div class="chd"><span class="th" style="background:${BG[c.a] || BG.gen}">${ART[c.a] || ART.gen}</span><div><h3>${esc(L(c.n))}</h3><span class="note">${esc(L(c.d))} · ${c.items.length} ${esc(t('products'))}</span></div><button class="x" data-del="${esc(c.id)}">${esc(t('rm_cat'))}</button></div>
