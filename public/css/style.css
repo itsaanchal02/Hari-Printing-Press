@@ -90,7 +90,7 @@ nav button.ghost{min-height:40px;padding:0 16px;margin-left:4px;border-radius:99
 .g1{width:520px;height:520px;left:-140px;top:-180px;background:#7b2ff7;animation:drift 14s ease-in-out infinite alternate}
 .g2{width:480px;height:480px;right:-160px;bottom:-220px;background:#d81b60;animation:drift 12s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate(60px,40px) scale(1.08)}}
-.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #ffffff1f;background:#ffffff0d;padding:7px 15px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9c7d6;margin:0 0 28px;animation:up .8s var(--ease) both}
+.hero .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #ffffff1f;background:#ffffff0d;padding:7px 15px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c9c7d6;margin:0 0 28px;animation:up .8s var(--ease) both}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--a-hi);animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 #ff5c95aa}70%{box-shadow:0 0 0 8px #ff5c9500}100%{box-shadow:0 0 0 0 #ff5c9500}}
 .hero h1{font-size:clamp(42px,7vw,80px);letter-spacing:-.04em;line-height:1.02;margin:0 auto .3em;max-width:13em}
@@ -421,3 +421,40 @@ html.white footer p{color:#5c5a6b}
 html.white footer .cmyk{background:#ebeaf2}
 html.white footer .note{color:#8a8898!important}
 html.white footer .soc a{color:#3a3848;border-color:#e3e1ec}
+
+/* ===== extra motion ===== */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,#7b2ff7,#d81b60,#ff9a6b);z-index:100;pointer-events:none}
+.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,30%),#ff5c9526,transparent 60%);transition:opacity .4s}
+.fly{position:absolute;z-index:-1;pointer-events:none;opacity:.9;filter:drop-shadow(0 18px 24px #0006)}
+.fly svg{display:block;width:100%;height:auto}
+.fy1{width:84px;left:7%;top:22%;animation:fly1 9s ease-in-out infinite}
+.fy2{width:120px;right:8%;top:18%;animation:fly2 11s ease-in-out infinite}
+.fy3{width:76px;left:11%;bottom:14%;animation:fly2 10s -3s ease-in-out infinite}
+.fy4{width:66px;right:12%;bottom:18%;animation:fly1 8s -2s ease-in-out infinite}
+@keyframes fly1{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-22px) rotate(-4deg)}}
+@keyframes fly2{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(18px) rotate(14deg)}}
+.fly{transition:translate .6s var(--ease)}
+@media(max-width:900px){.fy3,.fy4{display:none}.fy1{width:56px;left:2%;top:auto;bottom:6%;opacity:.45}.fy2{width:74px;right:2%;top:auto;bottom:9%;opacity:.45}}
+@media(max-width:600px){.fly{display:none}}
+html.white .fly{filter:drop-shadow(0 14px 18px #12101c22)}
+/* marquee */
+.marquee{background:var(--a);color:#fff;overflow:hidden;padding:14px 0;border-block:1px solid #ffffff22}
+.mq-track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-row{display:flex;align-items:center;gap:28px;padding-right:28px;white-space:nowrap;font-weight:600;font-size:16px}
+.mq-row i{font-style:normal;opacity:.7;font-size:13px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* shine sweep on accent buttons */
+.btn.accent,button.accent,#aBtn,.form button[type=submit]{position:relative;overflow:hidden}
+.btn.accent::before,button.accent::before,#aBtn::before,.form button[type=submit]::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:sweep 4.5s 1.5s ease-in-out infinite}
+@keyframes sweep{0%,70%{left:-60%}100%{left:130%}}
+/* 3D tilt (motion.js sets --rx/--ry) */
+.item,.pc,.tcard{transform-style:preserve-3d}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)!important;transition:transform .12s linear,box-shadow .3s!important}
+/* section heading underline draw */
+.head h2,.ftx h2,.qgrid h2{background:linear-gradient(var(--a),var(--a)) 0 100%/0 3px no-repeat;padding-bottom:6px;transition:background-size 1s .3s var(--ease)}
+.in .head h2,.head.in h2,.ftx.in h2,.in>h2,.rv.in h2{background-size:64px 3px}
+.extra .head h2{background-image:linear-gradient(var(--a-hi),var(--a-hi))}
+/* phone: smaller pill */
+@media(max-width:600px){.hero .pill{font-size:10.5px;letter-spacing:.08em;padding:6px 12px;margin-bottom:20px}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.progress{display:none}.tilt{transform:none!important}}
