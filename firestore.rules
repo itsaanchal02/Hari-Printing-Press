@@ -10,7 +10,7 @@ service cloud.firestore {
     function isAdmin() {
       return signedIn()
         && request.auth.token.email_verified == true
-        && request.auth.token.email in ['aanchal.goel143@gmail.com'];
+        && request.auth.token.email in ['aanchal.goel143@gmail.com', 'goyalgraphicssmk@gmail.com'];
     }
     function str(v, max) { return v is string && v.size() <= max; }
 
@@ -32,12 +32,17 @@ service cloud.firestore {
     // Order requests: customer creates and reads own; only admin changes status.
     match /requests/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
-      allow create: if signedIn()
-        && request.resource.data.uid == request.auth.uid
+      // Customers create their own; anyone (no login) can send a "guest" request.
+      allow create: if (
+          (signedIn() && request.resource.data.uid == request.auth.uid)
+          || (request.resource.data.uid == 'guest' && request.resource.data.guest == true)
+        )
         && request.resource.data.st == 0
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'svc', 'prod', 'kind', 'qty', 'size', 'paper', 'date', 'task', 'period', 'desc', 'file', 'phone', 'st', 'at', 'createdAt'])
-        && str(request.resource.data.phone, 20)
-        && str(request.resource.data.desc, 2000);
+        && request.resource.data.keys().hasOnly(['uid', 'guest', 'name', 'email', 'svc', 'prod', 'kind', 'qty', 'size', 'paper', 'date', 'task', 'period', 'desc', 'file', 'phone', 'st', 'at', 'createdAt'])
+        && str(request.resource.data.name, 80) && request.resource.data.name.size() > 0
+        && str(request.resource.data.phone, 20) && request.resource.data.phone.size() >= 10
+        && str(request.resource.data.desc, 2000)
+        && request.resource.data.createdAt == request.time;
       allow update, delete: if isAdmin();
     }
   }

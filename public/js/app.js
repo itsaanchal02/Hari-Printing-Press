@@ -54,9 +54,9 @@ const TAX = [
 ];
 const DEFAULT_INFO = {owner:'Sanjay Kumar', phone:'+91 94163 88827', wa:'+91 94163 88827', time:'Daily, 9 AM – 8 PM',
   addr:'Behind S L Complex, near Old Bus Stand, Baag Walla Mohalla, Samalkha, Panipat, Haryana 132101',
-  about:B('Hari Printing Press has been trusted in Samalkha since 1998. From traditional letterpress and hand-set type printing to today\'s digital wedding cards — Sanjay Kumar personally looks after every order. Now GST and ITR filing for shops and businesses too.',
-          'हरि प्रिंटिंग प्रेस 1998 से समालखा में लोगों का भरोसा है। पुरानी लेटरप्रेस और हैंड-सेट टाइप प्रिंटिंग से लेकर आज के डिजिटल शादी कार्ड तक — हर ऑर्डर संजय कुमार जी ख़ुद देखते हैं। अब दुकान और बिज़नेस के लिए GST और ITR फाइलिंग भी यहीं।'),
-  pay:'Cash, UPI, Card (Visa, MasterCard, RuPay)', ownerImg:'', shopImg:''};
+  about:B('Hari Printing Press has been trusted in Samalkha since 1996. From traditional letterpress and hand-set type printing to today\'s digital wedding cards — Sanjay Kumar personally looks after every order. Now GST and ITR filing for shops and businesses too.',
+          'हरि प्रिंटिंग प्रेस 1996 से समालखा में लोगों का भरोसा है। पुरानी लेटरप्रेस और हैंड-सेट टाइप प्रिंटिंग से लेकर आज के डिजिटल शादी कार्ड तक — हर ऑर्डर संजय कुमार जी ख़ुद देखते हैं। अब दुकान और बिज़नेस के लिए GST और ITR फाइलिंग भी यहीं।'),
+  pay:'Cash, UPI', email:'goyalgraphicssmk@gmail.com', insta:'', fb:'', ownerImg:'', shopImg:''};
 const STARTER = [
   {id:'wedding', a:'wed', n:B('Wedding card PDF','शादी कार्ड PDF'), d:B('Digital wedding cards to send on WhatsApp.','WhatsApp पर भेजने वाले डिजिटल शादी कार्ड।'),
    f:[B('Hindu, Muslim, all designs','हिंदू, मुस्लिम, सभी डिज़ाइन'),B('Names, date, venue as you want','नाम, तारीख़, जगह आपके हिसाब से'),B('Printed copies on request','प्रिंट कॉपी भी चाहिए तो बताएँ')],
@@ -90,7 +90,7 @@ onSnapshot(doc(db, 'settings', 'shop'), s => { info = {...DEFAULT_INFO, ...(s.ex
 
 function refresh() {
   const h = location.hash.slice(1) || 'home';
-  if ($('v-home').classList.contains('on')) home();
+  if ($('v-home').classList.contains('on')) { home(); home2(); }
   else if (h.startsWith('cat-')) route();
   else if (h === 'admin' && me?.admin) admin();
   else if (h === 'dashboard' && me && !me.admin) dash(true);
@@ -130,6 +130,14 @@ function renderInfo() {
   if (i.ownerImg) { const im = new Image(); im.src = i.ownerImg; im.alt = i.owner; av.append(im); }
   else av.textContent = String(i.owner || '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
   $('iShop').hidden = !i.shopImg; if (i.shopImg) $('iShop').src = i.shopImg;
+  const tel = 'tel:+' + dig(i.phone);
+  $('iStripLink').href = $('iFootTel').href = $('ctaCall').href = tel; $('iCtaPhone').textContent = i.phone;
+  $('iMail').textContent = $('iFootMail').textContent = i.email || ''; $('iMail').href = $('iFootMail').href = 'mailto:' + (i.email || '');
+  const safe = u => /^https:\/\//i.test(u || '') ? u : '';
+  const soc = [['Instagram', safe(i.insta)], ['Facebook', safe(i.fb)]].filter(x => x[1]);
+  const html = soc.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('');
+  $('iSoc').innerHTML = $('iFootSoc').innerHTML = html ? `<span class="soc">${html}</span>` : '';
+  $('iSoc').hidden = $('iSocDt').hidden = $('iFootSoc').hidden = !soc.length;
 }
 
 /* ---------- nav ---------- */
@@ -151,6 +159,7 @@ function home() {
     return `<div class="item"><div class="pic" style="background:${BG[c.a] || BG.gen}">${ART[c.a] || ART.gen}${k ? `<span class="count">${esc(t('designs', {n:k}))}</span>` : ''}</div><div class="tx"><h3>${esc(L(c.n))}</h3><p>${esc(L(c.d))}</p>${feats(c.f)}${k ? `<a class="btn" href="#cat-${esc(c.id)}">${esc(t('view_n', {n:k}))}</a>` : `<button data-svc="${esc(c.id)}">${esc(t('req'))}</button>`}</div></div>`; }).join('');
   $('taxList').innerHTML = TAX.map(x => `<div class="tcard">${ART[x.a]}<div><h3>${esc(L(x.n))}</h3><p>${esc(L(x.d))}</p>${feats(x.f)}<button data-svc="${x.id}">${esc(t('req'))}</button></div></div>`).join('');
 }
+function home2() { quickOptions(); }
 function prodPage(c) {
   $('pTitle').textContent = L(c.n); $('pDesc').textContent = L(c.d) + ' ' + t('p_desc');
   $('pGrid').innerHTML = c.items.map(p => `<div class="pc"><div class="im" style="background:${BG[c.a] || BG.gen}">${thumb(p, c)}</div><div class="tx"><h3>${esc(L(p.n))}</h3><p>${esc(L(p.d))}</p><button data-svc="${esc(c.id)}" data-prod="${esc(p.id)}">${esc(t('want'))}</button></div></div>`).join('')
@@ -169,8 +178,8 @@ function route() {
   if (h === 'dashboard') { if (!me) { location.hash = 'login'; return; } if (me.admin) { location.hash = 'admin'; return; } if (!me.phone) { location.hash = 'profile'; return; } show('dash'); dash(); scrollTo(0, 0); return; }
   if (h === 'admin') { if (!me || !me.admin) { location.hash = 'login'; return; } show('admin'); admin(); scrollTo(0, 0); return; }
   if (h.startsWith('cat-')) { const c = catsWithItems().find(x => x.id === h.slice(4)); if (c) { show('prod'); prodPage(c); return; } if (!catLoaded) { show('wait'); return; } }
-  show('home'); home();
-  if (['catalogue', 'contact', 'how', 'extra'].includes(h)) requestAnimationFrame(() => $(h).scrollIntoView());
+  show('home'); home(); home2();
+  if (['catalogue', 'contact', 'how', 'extra', 'quick'].includes(h)) requestAnimationFrame(() => $(h).scrollIntoView());
 }
 
 /* ---------- login / signup ---------- */
@@ -224,7 +233,9 @@ $('profForm').addEventListener('submit', async e => { e.preventDefault();
 let pick = '', pickProd = '';
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-svc]');
-  if (b) { pick = b.dataset.svc; pickProd = b.dataset.prod || ''; const to = me ? (me.admin ? 'admin' : 'dashboard') : 'signup'; if (location.hash === '#' + to) route(); else location.hash = to; return; }
+  if (b) { pick = b.dataset.svc; pickProd = b.dataset.prod || '';
+    if (!me || me.admin) { quickPick(pick, pickProd); pick = ''; pickProd = ''; if (location.hash === '#quick') { $('quick').scrollIntoView({behavior:'smooth'}); } else location.hash = 'quick'; return; }
+    if (location.hash === '#dashboard') route(); else location.hash = 'dashboard'; return; }
   const a = e.target.closest('a[data-scroll]');
   if (a && $('v-home').classList.contains('on')) { e.preventDefault(); const id = a.getAttribute('href').slice(1); history.replaceState(null, '', '#' + id); $(id).scrollIntoView({behavior:'smooth'}); }
 });
@@ -244,7 +255,7 @@ function setSvc(id) { if (id !== cur) curProd = ''; cur = id; showPicked();
 const stBadge = s => `<span class="st" style="background:${STC[s]}1f;color:${STC[s]}">${esc(t('st')[s])}</span>`;
 function myList() {
   const mine = [...myReqs].sort((a, b) => (b.createdAt?.seconds || 9e9) - (a.createdAt?.seconds || 9e9));
-  $('myReqs').innerHTML = mine.length ? mine.map(r => `<div class="req"><div class="top"><b>${esc(L(r.svc))}${r.kind === 'tax' ? '' : ' · ' + esc(r.qty) + ' ' + esc(t('pcs'))}</b>${stBadge(r.st)}</div><p>${r.kind === 'tax' ? esc(t('tasks')[r.task]) + (r.period ? ' · ' + esc(r.period) : '') : (r.prod ? esc(t('design')) + ': ' + esc(L(r.prod)) + ' · ' : '') + (esc(r.desc) || '—')}</p><p>${esc(t('sent'))}: ${esc(r.at)}${r.date ? ' · ' + esc(t('need_by')) + ': ' + esc(r.date) : ''}</p><div class="track">${t('st').map((_, i) => `<i class="${i <= r.st ? 'done' : ''}"></i>`).join('')}</div></div>`).join('') : `<p class="note">${esc(t('none'))}</p>`;
+  $('myReqs').innerHTML = mine.length ? mine.map(r => `<div class="req"><div class="top"><b>${esc(L(r.svc))}${r.kind === 'tax' || !r.qty ? '' : ' · ' + esc(r.qty) + ' ' + esc(t('pcs'))}</b>${stBadge(r.st)}</div><p>${r.kind === 'tax' ? esc(t('tasks')[r.task]) + (r.period ? ' · ' + esc(r.period) : '') : (r.prod ? esc(t('design')) + ': ' + esc(L(r.prod)) + ' · ' : '') + (esc(r.desc) || '—')}</p><p>${esc(t('sent'))}: ${esc(r.at)}${r.date ? ' · ' + esc(t('need_by')) + ': ' + esc(r.date) : ''}</p><div class="track">${t('st').map((_, i) => `<i class="${i <= r.st ? 'done' : ''}"></i>`).join('')}</div></div>`).join('') : `<p class="note">${esc(t('none'))}</p>`;
 }
 function dash(listOnly) {
   if (listOnly) { myList(); return; }
@@ -277,6 +288,41 @@ $('reqForm').addEventListener('submit', async e => { e.preventDefault();
   finally { btn.disabled = false; btn.textContent = old; }
 });
 
+/* ---------- quick request (no login) ---------- */
+let qSel = '', qProd = '';
+function quickOptions() {
+  const sel = $('qSvc'); if (!sel) return;
+  const keep = qSel || sel.value;
+  sel.innerHTML = allSvc().map(s => `<option value="${esc(s.id)}">${esc(L(s.n))}</option>`).join('');
+  if (keep && findSvc(keep)) sel.value = keep;
+  if (me && !me.admin) { if (!$('qName').value) $('qName').value = me.name || ''; if (!$('qPhone').value) $('qPhone').value = me.phone || ''; }
+  $('qDate').min = today(); quickKind(); quickShowPick();
+}
+function quickKind() { const tax = findSvc($('qSvc').value)?.kind === 'tax'; $('qQtyL').hidden = tax; $('qDateL').hidden = tax; }
+function quickShowPick() { const b = $('qPicked'), p = prodOf($('qSvc').value, qProd); b.hidden = !p;
+  b.innerHTML = p ? `<div class="picked"><span>${esc(t('picked'))} ${esc(L(p.n))}</span><button type="button" class="ghost" id="qUnpick">${esc(t('remove'))}</button></div>` : '';
+  if (p) $('qUnpick').onclick = () => { qProd = ''; quickShowPick(); }; }
+function quickPick(id, pid) { qSel = id; qProd = pid || ''; quickOptions(); }
+$('qSvc').addEventListener('change', () => { qSel = $('qSvc').value; qProd = ''; quickKind(); quickShowPick(); });
+$('qForm').addEventListener('submit', async e => { e.preventDefault();
+  const name = $('qName').value.trim(), phone = $('qPhone').value.trim(), s = findSvc($('qSvc').value), tax = s?.kind === 'tax';
+  if (!name || !phone) { $('qErr').textContent = t('e_np'); return; }
+  if (!okPhone(phone)) { $('qErr').textContent = t('e_phone10'); return; }
+  if (!s) return;
+  $('qErr').textContent = '';
+  const p = prodOf(s.id, qProd), qty = +$('qQty').value || 0;
+  const r = {uid: me && !me.admin ? me.uid : 'guest', guest: !(me && !me.admin), name: name.slice(0, 80), email: me?.email || '', svc: s.n, prod: tax || !p ? '' : p.n, kind: tax ? 'tax' : 'print',
+    desc: $('qDesc').value.trim().slice(0, 2000), file: '', phone: phone.slice(0, 20), st: 0, at: today(), createdAt: serverTimestamp()};
+  if (tax) Object.assign(r, {task: 3, period: ''}); else Object.assign(r, {qty, size: '', paper: 0, date: $('qDate').value});
+  const btn = $('qBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = t('sending');
+  try {
+    await addDoc(collection(db, 'requests'), r);
+    $('qForm').querySelectorAll('input,textarea').forEach(x => x.value = ''); qProd = ''; quickShowPick();
+    $('qOk').hidden = false; $('qOk').textContent = t('q_ok', {name, phone});
+  } catch (err) { $('qErr').textContent = t('e_generic'); }
+  finally { btn.disabled = false; btn.textContent = old; }
+});
+
 /* ---------- admin ---------- */
 let atab = 'reqs';
 document.querySelectorAll('.atabs button').forEach(b => b.onclick = () => { atab = b.dataset.t; document.querySelectorAll('.atabs button').forEach(x => x.classList.toggle('on', x === b)); admin(); });
@@ -284,17 +330,17 @@ function admin() {
   $('seedBox').hidden = !(catLoaded && !cats.length);
   const n = s => allReqs.filter(r => r.st === s).length;
   const k = [[t('k_new'), n(0), '#c2185b'], [t('k_prog'), n(1) + n(2), '#0077b6'], [t('k_ready'), n(3), '#c48a00'], [t('k_cust'), users.length, '#1d1320']];
-  $('kpis').innerHTML = k.map(([x, v, c]) => `<div class="kpi" style="background:${c}"><b>${v}</b><span>${esc(x)}</span></div>`).join('');
+  $('kpis').innerHTML = k.map(([x, v, c]) => `<div class="kpi"><b>${v}</b><span><i style="background:${c}"></i>${esc(x)}</span></div>`).join('');
   $('aReqs').hidden = atab !== 'reqs'; $('aUsers').hidden = atab !== 'users'; $('aCat').hidden = atab !== 'cat'; $('aInfo').hidden = atab !== 'info';
   const q = $('aSearch').value.trim().toLowerCase(), f = $('aFilter').value;
   const rows = allReqs.filter(r => (f === '' || r.st === +f) && (!q || [r.name, r.phone, L(r.svc)].join(' ').toLowerCase().includes(q)))
     .sort((a, b) => a.st - b.st || (b.createdAt?.seconds || 9e9) - (a.createdAt?.seconds || 9e9));
   $('aBody').innerHTML = rows.map(r => {
     const svc = r.kind === 'tax' ? `${esc(L(r.svc))}<span class="tag">GST/ITR</span><br><span class="note">${esc(t('tasks')[r.task])}${r.period ? ' · ' + esc(r.period) : ''}</span>`
-      : `${esc(L(r.svc))}${r.prod ? '<br><b>' + esc(L(r.prod)) + '</b>' : ''}<br><span class="note">${esc(r.qty)} ${esc(t('pcs'))} · ${esc(r.size || '—')}</span>`;
+      : `${esc(L(r.svc))}${r.prod ? '<br><b>' + esc(L(r.prod)) + '</b>' : ''}<br><span class="note">${[r.qty ? esc(r.qty) + ' ' + esc(t('pcs')) : '', esc(r.size || '')].filter(Boolean).join(' · ')}</span>`;
     const meta = r.kind === 'tax' ? (r.file ? esc(t('docs')) + ': ' + esc(r.file) : '') : [esc(t('papers')[r.paper]), r.date ? esc(t('need_by')) + ' ' + esc(r.date) : '', r.file ? esc(t('file')) + ': ' + esc(r.file) : ''].filter(Boolean).join(' · ');
     const dig = String(r.phone || '').replace(/\D/g, ''), wa = dig.length === 10 ? '91' + dig : dig;
-    return `<tr><td>${esc(r.at)}</td><td><b>${esc(r.name)}</b><br><a href="tel:${esc(dig)}">${esc(r.phone)}</a> · <a href="https://wa.me/${esc(wa)}">WhatsApp</a></td><td>${svc}</td><td>${esc(r.desc) || '—'}<br><span class="note">${meta}</span></td><td><select data-id="${esc(r.id)}" aria-label="Status">${t('st').map((s, i) => `<option value="${i}" ${i === r.st ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></td></tr>`; }).join('') || `<tr><td colspan="5" class="note">${esc(t('no_res'))}</td></tr>`;
+    return `<tr><td>${esc(r.at)}</td><td><b>${esc(r.name)}</b>${r.guest ? `<span class="tag">${esc(t('guest'))}</span>` : ''}<br><a href="tel:${esc(dig)}">${esc(r.phone)}</a> · <a href="https://wa.me/${esc(wa)}">WhatsApp</a></td><td>${svc}</td><td>${esc(r.desc) || '—'}<br><span class="note">${meta}</span></td><td><select data-id="${esc(r.id)}" aria-label="Status">${t('st').map((s, i) => `<option value="${i}" ${i === r.st ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></td></tr>`; }).join('') || `<tr><td colspan="5" class="note">${esc(t('no_res'))}</td></tr>`;
   const cnt = uid => allReqs.filter(r => r.uid === uid).length;
   $('uBody').innerHTML = users.map(u => `<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.phone)}</td><td>${esc(u.email)}</td><td>${cnt(u.id)}</td><td>${esc(u.joined)}</td></tr>`).join('');
   if (atab === 'cat') catAdmin();
@@ -351,10 +397,11 @@ $('catForm').addEventListener('submit', async e => { e.preventDefault(); const n
   try { await addDoc(collection(db, 'catalog'), {n, a:'gen', d:$('cDesc').value.trim(), f:[], order:Date.now()}); $('catForm').reset(); } catch (err) { toast(t('e_generic')); } });
 
 function infoForm() { const i = info; $('fOwner').value = i.owner; $('fPhone').value = i.phone; $('fWa').value = i.wa; $('fTime').value = i.time; $('fAddr').value = i.addr;
-  $('fAboutEn').value = i.about?.en ?? i.about ?? ''; $('fAboutHi').value = i.about?.hi ?? ''; $('fPay').value = i.pay; $('fMsg').textContent = ''; }
+  $('fAboutEn').value = i.about?.en ?? i.about ?? ''; $('fAboutHi').value = i.about?.hi ?? ''; $('fPay').value = i.pay; $('fMail').value = i.email || ''; $('fInsta').value = i.insta || ''; $('fFb').value = i.fb || ''; $('fMsg').textContent = ''; }
 $('infoForm').addEventListener('submit', async e => { e.preventDefault();
   const data = {owner:$('fOwner').value.trim() || info.owner, phone:$('fPhone').value.trim(), wa:$('fWa').value.trim(), time:$('fTime').value.trim(), addr:$('fAddr').value.trim(),
-    about:{en:$('fAboutEn').value.trim(), hi:$('fAboutHi').value.trim()}, pay:$('fPay').value.trim()};
+    about:{en:$('fAboutEn').value.trim(), hi:$('fAboutHi').value.trim()}, pay:$('fPay').value.trim(),
+    email:$('fMail').value.trim(), insta:$('fInsta').value.trim(), fb:$('fFb').value.trim()};
   try {
     const o = $('fOwnerImg').files[0], sh = $('fShopImg').files[0];
     if (o) data.ownerImg = await shrink(o, 400); if (sh) data.shopImg = await shrink(sh, 900);

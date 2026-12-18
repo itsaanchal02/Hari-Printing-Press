@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Website for Hari Printing Press in Samalkha, Panipat, offering wedding card PDFs, pamphlets, visiting cards and bill books, plus GST and income tax filing. Customers sign up and send order requests without seeing prices; an admin panel manages requests, the catalogue and shop details. English by default with a Hindi language switch, in a magenta and white design with halftone dots and illustrated print products.">
 <meta name="description" content="Hari Printing Press, Samalkha (Panipat) — wedding card PDFs, pamphlets, visiting cards, bill books, GST and ITR filing. Send a request and we will call you.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="strip"><div class="wrap"><span><span data-i18n="s_call">Call</span>: <b id="iStripPhone">+91 94163 88827</b></span><span>Samalkha, Panipat · <span id="iStripTime">Daily, 9 AM – 8 PM</span></span><span data-i18n="s_new">Now offering GST &amp; ITR filing</span></div></div>
+<div class="strip"><div class="wrap"><span><span data-i18n="s_call">Call</span>: <a id="iStripLink" href="tel:+919416388827" style="text-decoration:none"><b id="iStripPhone">+91 94163 88827</b></a></span><span>Samalkha, Panipat · <span id="iStripTime">Daily, 9 AM – 8 PM</span></span><span data-i18n="s_new">Now offering GST &amp; ITR filing</span></div></div>
 <header><div class="wrap">
   <a class="logo" href="#home"><span class="mark">ह</span><span><b>Hari Printing Press</b><small>हरि प्रिंटिंग प्रेस</small></span></a>
   <button class="lang" id="langBtn" type="button">हिंदी</button>
@@ -22,14 +22,25 @@
 
 <!-- HOME -->
 <section class="view" id="v-home">
-<div class="hero dotsbg"><div class="wrap">
-  <div>
-    <h1><span data-i18n="h_t1" style="color:#fff;display:inline">Your printing,</span> <span data-i18n="h_t2">our responsibility</span></h1>
-    <p data-i18n="h_sub">Wedding card PDFs, pamphlets, visiting cards and bill books — plus GST and income tax filing. Send us a request and we will call you to finalise the design and rate.</p>
-    <div class="acts"><a class="btn" href="#signup" data-i18n="h_cta1">Send an order request</a><a class="btn ghost" href="#catalogue" data-scroll data-i18n="h_cta2">View catalogue</a></div>
-    <div class="chips"><span data-i18n="c1">No fixed prices — we call you</span><span data-i18n="c2">Track status online</span><span data-i18n="c3">PDF on WhatsApp</span></div>
-  </div>
-  <svg viewBox="0 0 560 440" role="img" aria-label="Wedding card, pamphlet, visiting card and bill book">
+<div class="hero"><div class="glow g1"></div><div class="glow g2"></div><div class="wrap">
+  <p class="pill"><i></i><span data-i18n="eyebrow">Printing · GST · ITR — Samalkha since 1996</span></p>
+  <h1><span data-i18n="h_t1">Your printing,</span><span data-i18n="h_t2">our responsibility</span></h1>
+  <p data-i18n="h_sub">Wedding card PDFs, pamphlets, visiting cards and bill books — plus GST and income tax filing. Send us a request and we will call you to finalise the design and rate.</p>
+  <div class="acts"><a class="btn accent arrow" href="#quick" data-i18n="h_cta1">Send a request</a><a class="btn ghost" href="#catalogue" data-i18n="h_cta2">View catalogue</a></div>
+  <div class="chips"><a href="#cat-wedding" style="--i:0"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg><span data-i18n="ch_wed">Wedding card PDF</span></a><a href="#cat-pamphlet" style="--i:1"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6"/></svg><span data-i18n="ch_pam">Pamphlet</span></a><a href="#cat-visiting" style="--i:2"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 11h5M13 14h3"/></svg><span data-i18n="ch_vis">Visiting card</span></a><a href="#cat-billbook" style="--i:3"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span data-i18n="ch_bill">Bill book</span></a><a href="#extra" style="--i:4"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="ch_gst">GST filing</span></a><a href="#extra" style="--i:5"><svg viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 5 8 0 8l7 6"/></svg><span data-i18n="ch_itr">ITR filing</span></a><a href="#quick" class="hot" style="--i:6"><span data-i18n="ch_quick">Quick request — no login</span> →</a></div>
+</div></div>
+
+<div class="trust"><div class="wrap">
+  <div><b>1996</b><span data-i18n="t1">Serving Samalkha since</span></div>
+  <div><b data-i18n="t2b">7 days</b><span data-i18n="t2">Open every day, 9 AM – 8 PM</span></div>
+  <div><b data-i18n="t3b">Print + Tax</b><span data-i18n="t3">Printing and GST/ITR in one place</span></div>
+  <div><b>UPI</b><span data-i18n="t4">Cash and UPI accepted</span></div>
+</div></div>
+
+<section class="feature"><div class="wrap">
+  <div class="fgrid">
+    <div class="ftx" data-reveal><span class="kick" data-i18n="fe1_k">Wedding cards</span><h2 data-i18n="fe1_h">Your wedding card, ready to send on WhatsApp</h2><p data-i18n="fe1_p">Tell us the names, date and venue. We design the card, finalise it with you on a call, and send the PDF straight to your phone.</p><p class="point" data-i18n="fe1_pt">Printed copies too, whenever you need them.</p></div>
+    <div class="fvis" data-reveal><svg viewBox="0 0 560 440" role="img" aria-label="Wedding card, pamphlet, visiting card and bill book">
     <g transform="rotate(-8 140 300)">
       <rect x="40" y="200" width="200" height="200" rx="10" fill="#0077b6"/>
       <rect x="52" y="190" width="186" height="196" rx="6" fill="#fff"/>
@@ -67,16 +78,14 @@
       <rect x="344" y="340" width="100" height="9" rx="4" fill="#1d1320"/><rect x="344" y="356" width="70" height="6" rx="3" fill="#c2185b"/>
       <rect x="300" y="384" width="150" height="5" rx="2" fill="#d7cbdc"/><rect x="300" y="396" width="120" height="5" rx="2" fill="#d7cbdc"/>
     </g>
-  </svg>
-</div></div>
-<div class="wave"></div>
-
-<div class="trust"><div class="wrap">
-  <div><b>1998</b><span data-i18n="t1">Serving Samalkha since</span></div>
-  <div><b data-i18n="t2b">7 days</b><span data-i18n="t2">Open every day, 9 AM – 8 PM</span></div>
-  <div><b data-i18n="t3b">Print + Tax</b><span data-i18n="t3">Printing and GST/ITR in one place</span></div>
-  <div><b>UPI</b><span data-i18n="t4">Cash, UPI and cards accepted</span></div>
-</div></div>
+  </svg><div class="float f1"><span>✓</span><span data-i18n="fl1">PDF ready</span></div><div class="float ok f3"><span>✓✓</span><span data-i18n="fl2">Sent on WhatsApp</span></div></div>
+  </div>
+  <div class="fgrid rev">
+    <div class="ftx" data-reveal><span class="kick" data-i18n="fe2_k">For shops</span><h2 data-i18n="fe2_h">Bill books, pamphlets and GST — from one counter</h2><p data-i18n="fe2_p">The same shop that prints your bill book can file your GST return. One call, one place, one person who knows your business.</p><p class="point" data-i18n="fe2_pt">Monthly and quarterly GST returns, ITR for everyone.</p></div>
+    <div class="fvis" data-reveal><svg viewBox="0 0 120 150" style="width:min(60%,240px)"><rect x="4" y="8" width="112" height="142" rx="6" fill="#0077b6"/><rect x="10" y="2" width="104" height="140" rx="4" fill="#fff"/><text x="18" y="22" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#12101c">BILL</text><text x="72" y="22" font-family="Hind" font-weight="700" font-size="10" fill="#d81b60">No. 0047</text><g stroke="#e3dfe8" stroke-width="1.5"><line x1="18" y1="34" x2="106" y2="34"/><line x1="18" y1="50" x2="106" y2="50"/><line x1="18" y1="66" x2="106" y2="66"/><line x1="18" y1="82" x2="106" y2="82"/><line x1="18" y1="98" x2="106" y2="98"/><line x1="80" y1="34" x2="80" y2="110"/></g><rect x="18" y="114" width="88" height="14" rx="3" fill="#ffc928"/></svg>
+      <div class="float pk f2"><div><small data-i18n="fl3s">GST return</small><b>GSTR-3B</b></div></div><div class="float ok f4"><span>✓</span><span data-i18n="fl4">Filed on time</span></div></div>
+  </div>
+</div></section>
 
 <section id="catalogue"><div class="wrap">
   <div class="head"><div><span class="kick" data-i18n="cat_kick">Printing catalogue</span><h2 data-i18n="cat_h">What we make</h2></div><p data-i18n="cat_p">Prices are not shown here. We look at quantity, paper and design, then call you with the right rate.</p></div>
@@ -84,42 +93,78 @@
   <p class="note" data-i18n="sample">Names and designs shown are samples.</p>
 </div></section>
 
-<section class="extra dotsbg" id="extra"><div class="wrap">
+<section class="extra" id="extra"><div class="wrap">
   <div class="head"><div><span class="kick" data-i18n="tax_kick">Extra services</span><h2 data-i18n="tax_h">GST &amp; Income Tax filing</h2></div><p data-i18n="tax_p">Along with printing, we handle the paperwork for your shop and business. Send your documents and leave the rest to us.</p></div>
   <div class="tax" id="taxList"></div>
+</div></section>
+
+<section class="quick" id="quick"><div class="wrap qgrid">
+  <div data-reveal><span class="kick" data-i18n="q_k">Quick request</span><h2 data-i18n="q_h">No login needed. Just tell us what you need.</h2><p data-i18n="q_p">Fill this short form and we will call you to finalise the design and rate. Pay at the shop — cash or UPI.</p>
+    <ul class="qlist"><li data-i18n="q_l1">No account, no password</li><li data-i18n="q_l2">No online payment</li><li data-i18n="q_l3">We call you back the same day we see it</li></ul></div>
+  <form class="box qform" id="qForm" novalidate data-reveal>
+    <div class="full" id="qPicked" hidden></div>
+    <label><span data-i18n="f_name">Full name</span><input id="qName" autocomplete="name"></label>
+    <label><span data-i18n="mobile">Mobile</span><input id="qPhone" type="tel" inputmode="numeric" autocomplete="tel"></label>
+    <label class="full"><span data-i18n="q_svc">What do you need?</span><select id="qSvc"></select></label>
+    <label id="qQtyL"><span data-i18n="qty">Quantity</span><input id="qQty" type="number" min="1" inputmode="numeric" data-i18n-ph="qty_ph"></label>
+    <label id="qDateL"><span data-i18n="need">Needed by</span><input id="qDate" type="date"></label>
+    <label class="full"><span data-i18n="q_det">Details</span><textarea id="qDesc" rows="3" data-i18n-ph="q_det_ph"></textarea></label>
+    <p class="err full" id="qErr"></p>
+    <div class="full"><button type="submit" class="accent" id="qBtn" style="width:100%" data-i18n="q_send">Send request</button></div>
+    <div class="ok full" id="qOk" hidden></div>
+    <p class="note full" style="margin:0"><span data-i18n="q_acc">Want to track all your orders?</span> <a href="#signup" data-i18n="q_acc2">Create an account (optional)</a></p>
+  </form>
 </div></section>
 
 <section class="steps" id="how"><div class="wrap">
   <div class="head"><div><span class="kick" data-i18n="st_kick">Simple process</span><h2 data-i18n="st_h">How ordering works</h2></div></div>
   <ol>
-    <li><b data-i18n="s1b">Create an account</b><span data-i18n="s1">Name, mobile and password — takes a minute.</span></li>
-    <li><b data-i18n="s2b">Choose a service</b><span data-i18n="s2">Card, pamphlet, bill book or GST/ITR.</span></li>
-    <li><b data-i18n="s3b">Send a request</b><span data-i18n="s3">Quantity, design idea or documents. No prices.</span></li>
-    <li><b data-i18n="s4b">We call you</b><span data-i18n="s4">Rate and design are finalised on the phone.</span></li>
-    <li><b data-i18n="s5b">Track the status</b><span data-i18n="s5">In progress, ready, delivered — all in your account.</span></li>
+    <li><i></i><b data-i18n="s1b">Create an account</b><span data-i18n="s1">Name, mobile and password — takes a minute.</span></li>
+    <li><i></i><b data-i18n="s2b">Choose a service</b><span data-i18n="s2">Card, pamphlet, bill book or GST/ITR.</span></li>
+    <li><i></i><b data-i18n="s3b">Send a request</b><span data-i18n="s3">Quantity, design idea or documents. No prices.</span></li>
+    <li><i></i><b data-i18n="s4b">We call you</b><span data-i18n="s4">Rate and design are finalised on the phone.</span></li>
+    <li><i></i><b data-i18n="s5b">Track the status</b><span data-i18n="s5">In progress, ready, delivered — all in your account.</span></li>
   </ol>
 </div></section>
 
 <section class="about" id="contact"><div class="wrap">
-  <div class="box">
+  <div class="box" data-reveal>
     <span class="kick" data-i18n="ab_kick">About us</span>
     <img id="iShop" alt="Hari Printing Press shop" hidden>
     <div class="owner"><div class="av" id="iAv">SK</div><div><h3 style="margin:0" id="iOwner">Sanjay Kumar</h3><div class="note" data-i18n="ab_role">Owner · Hari Printing Press</div></div></div>
     <p id="iAbout"></p>
-    <p><span data-i18n="pay">Payment</span>: <span id="iPayTx">Cash, UPI, Card (Visa, MasterCard, RuPay)</span></p>
+    <p><span data-i18n="pay">Payment</span>: <span id="iPayTx">Cash, UPI</span></p>
   </div>
-  <div class="box">
+  <div class="box" data-reveal>
     <span class="kick" data-i18n="ct_kick">Address &amp; contact</span>
     <dl>
       <dt data-i18n="addr">Address</dt><dd id="iAddr">Behind S L Complex, near Old Bus Stand, Baag Walla Mohalla, Samalkha, Panipat, Haryana 132101</dd>
       <dt data-i18n="mobile">Mobile</dt><dd><a id="iPhone" href="tel:+919416388827">+91 94163 88827</a></dd>
+      <dt>Email</dt><dd><a id="iMail" href="mailto:goyalgraphicssmk@gmail.com">goyalgraphicssmk@gmail.com</a></dd>
+      <dt id="iSocDt" hidden data-i18n="social">Social</dt><dd id="iSoc" hidden></dd>
       <dt>WhatsApp</dt><dd><a id="iWa" href="https://wa.me/919416388827" data-i18n="wa_msg">Message us on WhatsApp</a></dd>
       <dt data-i18n="hours">Hours</dt><dd id="iTime">Daily, 9 AM – 8 PM</dd>
-      <dt data-i18n="pay">Payment</dt><dd id="iPay">Cash, UPI, Card</dd>
+      <dt data-i18n="pay">Payment</dt><dd id="iPay">Cash, UPI</dd>
     </dl>
     <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Hari+Printing+Press+Samalkha+Panipat"><div class="pin"></div><span data-i18n="map">Near Old Bus Stand, Samalkha · Open in Google Maps →</span></a>
   </div>
 </div></section>
+
+<section class="faq"><div class="wrap">
+  <div data-reveal><span class="kick">FAQ</span><h2 data-i18n="faq_h">Questions people ask</h2><p data-i18n="faq_p">Anything else? Call or WhatsApp us.</p></div>
+  <div data-reveal>
+    <details><summary data-i18n="fq1">Why are prices not shown?</summary><p data-i18n="fa1">The rate depends on quantity, paper and design. Send a request and we will call you with the exact rate before starting any work.</p></details>
+    <details><summary data-i18n="fq2">Do I need to create an account?</summary><p data-i18n="fa2">No. Use the quick request form. An account is only useful if you want to track all your orders in one place.</p></details>
+    <details><summary data-i18n="fq3">How do I get my wedding card PDF?</summary><p data-i18n="fa3">Once the design is final, we send the PDF on WhatsApp. Printed copies can be made too.</p></details>
+    <details><summary data-i18n="fq4">How do I pay?</summary><p data-i18n="fa4">At the shop, by cash or UPI. There is no online payment on this website.</p></details>
+    <details><summary data-i18n="fq5">What do I need for GST or ITR filing?</summary><p data-i18n="fa5">Send a request and we will tell you the exact documents. You can share them on WhatsApp or bring them to the shop.</p></details>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap"><div class="cbx" data-reveal>
+  <h2 data-i18n="cta_h">Have something to print?</h2><p data-i18n="cta_p">Send a request in under a minute, or call us — the shop is open every day.</p>
+  <div class="acts"><a class="btn accent arrow" href="#quick" data-i18n="h_cta1">Send a request</a><a class="btn ghost" id="ctaCall" href="tel:+919416388827"><span data-i18n="s_call">Call</span>&nbsp;<span id="iCtaPhone">+91 94163 88827</span></a></div>
+</div></div></section>
 </section>
 
 <!-- PRODUCTS OF ONE CATEGORY -->
@@ -130,7 +175,7 @@
 
 <!-- AUTH -->
 <section class="view" id="v-auth"><div class="auth">
-  <div class="side dotsbg"><h2 id="authTitle"></h2><p data-i18n="au_p">Log in to check your requests or send a new one.</p><ul><li data-i18n="au1">No price worries — we call you</li><li data-i18n="au2">Every order's status online</li><li data-i18n="au3">Printing + GST/ITR in one place</li></ul></div>
+  <div class="side"><h2 id="authTitle"></h2><p data-i18n="au_p">Log in to check your requests or send a new one.</p><ul><li data-i18n="au1">No price worries — we call you</li><li data-i18n="au2">Every order's status online</li><li data-i18n="au3">Printing + GST/ITR in one place</li></ul></div>
   <form id="authForm" novalidate>
     <div class="tabs"><button type="button" id="tLogin" class="on" data-i18n="login">Login</button><button type="button" id="tSignup" data-i18n="signup">Sign up</button></div>
     <button type="button" class="gbtn" id="gBtn"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-i18n="google">Continue with Google</span></button>
@@ -162,7 +207,7 @@
 
 <!-- CUSTOMER -->
 <section class="view" id="v-dash">
-<div class="dtop dotsbg"><div class="wrap"><h2 id="hello"></h2><p data-i18n="d_p">Send a new request. No prices are shown — we will call you as soon as it arrives.</p></div></div>
+<div class="dtop"><div class="wrap"><h2 id="hello"></h2><p data-i18n="d_p">Send a new request. No prices are shown — we will call you as soon as it arrives.</p></div></div>
 <div class="dash"><div class="wrap"><div class="grid">
   <div class="box">
     <h3 data-i18n="new_req">New request</h3>
@@ -215,6 +260,9 @@
       <label><span data-i18n="mobile">Mobile</span><input id="fPhone" type="tel"></label>
       <label><span data-i18n="i_wa">WhatsApp number</span><input id="fWa" type="tel"></label>
       <label><span data-i18n="hours">Hours</span><input id="fTime"></label>
+      <label>Email<input id="fMail" type="email"></label>
+      <label>Instagram<input id="fInsta" type="url" placeholder="https://instagram.com/..."></label>
+      <label>Facebook<input id="fFb" type="url" placeholder="https://facebook.com/..."></label>
       <label class="full"><span data-i18n="addr">Address</span><textarea id="fAddr" rows="2"></textarea></label>
       <label class="full"><span data-i18n="i_about_en">About us (English)</span><textarea id="fAboutEn" rows="3"></textarea></label>
       <label class="full"><span data-i18n="i_about_hi">About us (Hindi)</span><textarea id="fAboutHi" rows="3"></textarea></label>
@@ -230,7 +278,7 @@
   <div class="cols">
     <div><b style="font:800 26px 'Baloo 2'">Hari Printing Press</b><p>हरि प्रिंटिंग प्रेस · Samalkha, Panipat</p><p id="iFootAddr"></p></div>
     <div><h4 data-i18n="f_links">Quick links</h4><a href="#catalogue" data-scroll data-i18n="n_cat">Catalogue</a><a href="#extra" data-scroll>GST / ITR</a><a href="#how" data-scroll data-i18n="f_how">How to order</a><a href="#login" data-i18n="login">Login</a></div>
-    <div><h4 data-i18n="f_contact">Contact</h4><p id="iFoot">+91 94163 88827</p><p id="iFootTime"></p></div>
+    <div><h4 data-i18n="f_contact">Contact</h4><p><a id="iFootTel" href="tel:+919416388827" style="display:inline"><span id="iFoot">+91 94163 88827</span></a></p><p><a id="iFootMail" href="mailto:goyalgraphicssmk@gmail.com" style="display:inline">goyalgraphicssmk@gmail.com</a></p><p id="iFootTime"></p><p id="iFootSoc" hidden></p></div>
   </div>
   <div class="cmyk"><i style="background:#0077b6"></i><i style="background:#c2185b"></i><i style="background:#ffc928"></i><i style="background:#f6eef5"></i></div>
   <p class="note" style="color:#bdb0c2;margin:0">© Hari Printing Press</p>
@@ -239,6 +287,7 @@
 <a class="wa" id="waFloat" href="https://wa.me/919416388827" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 
 <script src="js/i18n.js"></script>
+<script src="js/motion.js" defer></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

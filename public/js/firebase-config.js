@@ -12,4 +12,4 @@ export const firebaseConfig = {
 
 // Who can open the admin panel. Admin must log in with "Continue with Google".
 // If you change this list, change the same list in firestore.rules too.
-export const ADMIN_EMAILS = ["aanchal.goel143@gmail.com"];
+export const ADMIN_EMAILS = ["aanchal.goel143@gmail.com", "goyalgraphicssmk@gmail.com"];

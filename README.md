@@ -22,7 +22,7 @@ firebase.json, .firebaserc     Firebase Hosting setup
 ```
 
 ## Admin
-Admin = `aanchal.goel143@gmail.com`, and must log in with **Continue with Google**.
+Admins = `aanchal.goel143@gmail.com` and `goyalgraphicssmk@gmail.com`; they must log in with **Continue with Google**.
 To change the admin, edit the email in **both** `public/js/firebase-config.js` and `firestore.rules`, then deploy again.
 
 On the first admin login, press **Load starter catalogue** to fill the catalogue and shop details.
