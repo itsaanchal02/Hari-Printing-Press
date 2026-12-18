@@ -462,3 +462,26 @@ html.white .fly{filter:drop-shadow(0 14px 18px #12101c22)}
 .pbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pbtns button,.pbtns .btn{margin:0;min-height:42px;padding:0 16px;border-radius:99px;font-size:14.5px}
 .wab{color:#1a8a4a!important;border-color:#bfe8cf!important}.wab::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%231faa59'%3E%3Cpath d='M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z'/%3E%3C/svg%3E") center/contain no-repeat}
 .wab:hover{border-color:#1faa59!important}
+
+/* user profile menu */
+.ubox{position:relative;margin-left:4px}
+.ubtn{background:var(--raise);color:var(--ink);border:1px solid var(--line);border-radius:99px;min-height:42px;padding:3px 12px 3px 3px;gap:8px}
+.ubtn:hover{border-color:var(--ink);transform:none}
+.uav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff5c95,#d81b60);color:#fff;display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;overflow:hidden;flex:none}
+.uav img{width:100%;height:100%;object-fit:cover}
+.uav.big{width:46px;height:46px;font-size:16px}
+.uname{font-weight:600;font-size:14.5px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uchev{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--soft);transition:transform .25s var(--ease)}
+.ubtn[aria-expanded=true] .uchev{transform:rotate(180deg)}
+.umenu{position:absolute;right:0;top:calc(100% + 10px);width:270px;background:var(--raise);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -16px #12101c40;padding:8px;z-index:40;animation:menuIn .22s var(--ease)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.uhead{display:flex;gap:12px;align-items:center;padding:10px 10px 12px}
+.uhead b{display:block;font-size:15.5px;line-height:1.2}
+.uhead small{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--a);background:var(--a2);padding:1px 8px;border-radius:99px}
+.umail{display:block;font-size:12.5px;color:var(--soft);margin-top:3px;overflow-wrap:anywhere}
+.umenu a,.umenu button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:10px;font:500 14.5px "Space Grotesk",Hind,sans-serif;color:var(--ink);text-decoration:none;background:transparent;min-height:auto;justify-content:flex-start}
+.umenu a:hover,.umenu button:hover{background:var(--card);transform:none}
+.umenu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--soft)}
+.umenu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.umenu .uout{color:#e0612a}.umenu .uout svg{color:#e0612a}
+@media(max-width:600px){.uname,.uchev{display:none}.ubtn{padding:3px}.umenu{right:0;width:min(300px,calc(100vw - 24px))}}
