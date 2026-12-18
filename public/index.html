@@ -178,7 +178,8 @@
     <div class="or"><span data-i18n="or">or with email</span></div>
     <label id="fName" hidden><span data-i18n="f_name">Full name</span><input id="aName" autocomplete="name"></label>
     <label id="fPhone" hidden><span data-i18n="mobile">Mobile</span><input id="aPhone" type="tel" inputmode="numeric" autocomplete="tel"></label>
-    <label>Email<input id="aEmail" type="email" autocomplete="email"></label>
+    <label id="fUser" hidden><span data-i18n="f_user">Username</span><input id="aUser" autocomplete="username" autocapitalize="none" spellcheck="false" data-i18n-ph="user_ph"><small class="umsg" id="aUserMsg"></small></label>
+    <label><span id="aEmailL" data-i18n="f_email_user">Email or username</span><input id="aEmail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
     <label><span data-i18n="pass">Password</span><input id="aPass" type="password" autocomplete="current-password"></label>
     <p class="err" id="aErr"></p>
     <button type="submit" id="aBtn"></button>
@@ -194,8 +195,18 @@
     <label>Email<span id="prMail" class="note" style="font-weight:500;font-size:15px"></span></label>
     <label><span data-i18n="f_name">Full name</span><input id="pName" autocomplete="name"></label>
     <label><span data-i18n="mobile">Mobile</span><input id="pPhone" type="tel" inputmode="numeric" autocomplete="tel"></label>
+    <label><span data-i18n="f_user">Username</span><input id="pUser" autocomplete="username" autocapitalize="none" spellcheck="false" data-i18n-ph="user_ph"><small class="umsg" id="pUserMsg"></small></label>
     <p class="err" id="pErr"></p>
     <button type="submit" class="accent" id="prBtn" data-i18n="pr_btn">Save and continue</button>
+  </form>
+  <form class="box" id="pwForm" novalidate hidden style="display:grid;gap:14px;margin-top:20px">
+    <h3 id="pwH" style="margin:0" data-i18n="pw_h">Password</h3>
+    <p class="note" id="pwP" style="margin:0"></p>
+    <label id="pwCurL"><span data-i18n="pw_cur">Current password</span><input id="pwCur" type="password" autocomplete="current-password"></label>
+    <label><span data-i18n="pw_new">New password</span><input id="pwNew" type="password" autocomplete="new-password"></label>
+    <p class="err" id="pwErr"></p>
+    <button type="submit" class="accent" id="pwBtn"></button>
+    <button type="button" class="linkbtn" id="pwMail" data-i18n="pw_mail">Send a reset link to my email instead</button>
   </form>
 </div></section>
 

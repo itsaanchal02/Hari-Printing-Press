@@ -1,6 +1,6 @@
 // Hari Printing Press — live app (Firebase Auth + Firestore)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, getAdditionalUserInfo, deleteUser, createUserWithEmailAndPassword,
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, getAdditionalUserInfo, deleteUser, EmailAuthProvider, reauthenticateWithCredential, updatePassword, linkWithCredential, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot,
   serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -119,7 +119,7 @@ async function handleAuth(user) {
   let prof = {};
   try { const s = await getDoc(doc(db, 'users', user.uid)); if (s.exists()) prof = s.data(); } catch (e) {}
   if (!prof.phone && pendingProfile) prof = pendingProfile;
-  me = {uid:user.uid, email:user.email || '', name:prof.name || user.displayName || '', phone:prof.phone || '', joined:prof.joined || '', photo:user.photoURL || '', admin:isAdm};
+  me = {uid:user.uid, email:user.email || '', name:prof.name || user.displayName || '', phone:prof.phone || '', username:prof.username || '', joined:prof.joined || '', photo:user.photoURL || '', admin:isAdm};
   if (isAdm) {
     unsubs.push(onSnapshot(collection(db, 'requests'), s => { allReqs = s.docs.map(d => ({id:d.id, ...d.data()})); if (location.hash === '#admin') admin(); }));
     unsubs.push(onSnapshot(collection(db, 'users'), s => { users = s.docs.map(d => ({id:d.id, ...d.data()})); if (location.hash === '#admin') admin(); }));
@@ -214,7 +214,8 @@ function route() {
   if (h === 'login' || h === 'signup') { if (me) { location.hash = me.admin ? 'admin' : 'dashboard'; return; } show('auth'); setMode(h); scrollTo(0, 0); return; }
   if (h === 'profile') { if (!me) { location.hash = 'login'; return; } if (me.admin) { location.hash = 'admin'; return; } show('profile'); const ed = !!me.phone;
     $('prKick').hidden = ed; $('prH').textContent = t(ed ? 'n_account' : 'pr_h'); $('prP').textContent = t(ed ? 'pr_edit_p' : 'pr_p'); $('prBtn').textContent = t(ed ? 'save' : 'pr_btn'); $('prMail').textContent = me.email || ''; $('pErr').textContent = '';
-    $('pName').value = me.name || ''; $('pPhone').value = me.phone || ''; scrollTo(0, 0); return; }
+    $('pName').value = me.name || ''; $('pPhone').value = me.phone || ''; $('pUser').value = me.username || ''; $('pUserMsg').textContent = '';
+    pwSetup(ed); scrollTo(0, 0); return; }
   if (h === 'dashboard') { if (!me) { location.hash = 'login'; return; } if (me.admin) { location.hash = 'admin'; return; } if (!me.phone) { location.hash = 'profile'; return; } show('dash'); dash(); scrollTo(0, 0); return; }
   if (h === 'admin') { if (!me || !me.admin) { location.hash = 'login'; return; } show('admin'); admin(); scrollTo(0, 0); return; }
   if (h.startsWith('cat-')) { const c = catsWithItems().find(x => x.id === h.slice(4)); if (c) { show('prod'); prodPage(c); return; } if (!catLoaded) { show('wait'); return; } }
@@ -226,7 +227,8 @@ function route() {
 let mode = 'login';
 function setMode(m) { mode = m; const s = m === 'signup';
   $('tLogin').classList.toggle('on', !s); $('tSignup').classList.toggle('on', s);
-  $('fName').hidden = !s; $('fPhone').hidden = !s; $('forgot').hidden = s; $('aBtn').textContent = t(s ? 'btn_create' : 'btn_login');
+  $('fName').hidden = !s; $('fPhone').hidden = !s; $('fUser').hidden = !s; $('forgot').hidden = s;
+  $('aEmailL').textContent = t(s ? 'f_email' : 'f_email_user'); $('aEmail').type = s ? 'email' : 'text'; $('aEmail').autocomplete = s ? 'email' : 'username'; $('aBtn').textContent = t(s ? 'btn_create' : 'btn_login');
   $('authTitle').textContent = t(s ? 'create' : 'welcome'); $('aErr').textContent = '';
   $('aPass').autocomplete = s ? 'new-password' : 'current-password';
 }
@@ -240,6 +242,31 @@ const authErr = e => { const c = e?.code || '';
   if (c.includes('network-request-failed')) return t('e_net');
   return t('e_generic') + (c ? ' (' + c + ')' : ''); };
 const okPhone = p => p.replace(/\D/g, '').length >= 10;
+/* ---------- usernames ---------- */
+const UNAME = /^[a-z0-9_.]{3,20}$/;
+const normU = v => String(v || '').trim().toLowerCase();
+async function unameFree(u) { try { const d = await getDoc(doc(db, 'usernames', u)); return !d.exists() || (me && d.data().uid === me.uid); } catch (e) { return true; } }
+function watchU(inp, msg) { let tm;
+  inp.addEventListener('input', () => { clearTimeout(tm); const u = normU(inp.value); msg.className = 'umsg';
+    if (!u) { msg.textContent = ''; return; }
+    if (!UNAME.test(u)) { msg.textContent = t('e_user_fmt'); msg.className = 'umsg bad'; return; }
+    msg.textContent = '…';
+    tm = setTimeout(async () => { const ok = await unameFree(u); if (normU(inp.value) !== u) return; msg.textContent = t(ok ? 'user_ok' : 'e_user_taken'); msg.className = 'umsg ' + (ok ? 'ok' : 'bad'); }, 400); }); }
+watchU($('aUser'), $('aUserMsg')); watchU($('pUser'), $('pUserMsg'));
+// "ramesh_k" or "ramesh@gmail.com" -> email ('' when the username does not exist)
+async function toEmail(v) { v = String(v || '').trim(); if (!v) return ''; if (v.includes('@')) return v.toLowerCase();
+  const d = await getDoc(doc(db, 'usernames', normU(v))); return d.exists() ? d.data().email : ''; }
+async function saveProfile(uid, email, name, phone, username, oldU, joined) {
+  const b = writeBatch(db);
+  if (username !== oldU) { b.set(doc(db, 'usernames', username), {uid, email}); if (oldU) b.delete(doc(db, 'usernames', oldU)); }
+  b.set(doc(db, 'users', uid), {name, phone, email, username, joined});
+  await b.commit();
+}
+async function checkU(u, errEl) {
+  if (!UNAME.test(u)) { errEl.textContent = t('e_user_fmt'); return false; }
+  if (!(await unameFree(u))) { errEl.textContent = t('e_user_taken'); return false; }
+  return true; }
+
 $('tLogin').onclick = () => location.hash = 'login'; $('tSignup').onclick = () => location.hash = 'signup';
 const gProvider = new GoogleAuthProvider(); gProvider.setCustomParameters({prompt: 'select_account'});
 // Login with Google needs an existing account; Sign up with Google needs a new one.
@@ -271,22 +298,27 @@ getRedirectResult(auth).then(async cred => {
   if (!cred) { await finishGoogle(''); return; }
   await finishGoogle(await checkGoogle(cred, gmode));
 }).catch(e => { console.error('Google redirect sign-in failed:', e?.code, e); authBusy = false; try { sessionStorage.removeItem('hpp-g-mode'); } catch (x) {} $('aErr').textContent = authErr(e); handleAuth(auth.currentUser); });
-$('forgot').onclick = async () => { const email = $('aEmail').value.trim(); if (!email) { $('aErr').textContent = t('e_reset'); return; }
-  try { await sendPasswordResetEmail(auth, email); toast(t('reset_sent')); } catch (e) { $('aErr').textContent = authErr(e); } };
+$('forgot').onclick = async () => { const v = $('aEmail').value.trim(); if (!v) { $('aErr').textContent = t('e_reset'); return; }
+  try { const email = await toEmail(v); if (!email) { $('aErr').textContent = t('e_no_user'); return; }
+    await sendPasswordResetEmail(auth, email); $('aErr').textContent = ''; toast(t('reset_sent')); } catch (e) { $('aErr').textContent = authErr(e); } };
 $('authForm').addEventListener('submit', async e => { e.preventDefault();
-  const email = $('aEmail').value.trim().toLowerCase(), pass = $('aPass').value;
-  if (!email || !pass) { $('aErr').textContent = t('e_both'); return; }
+  const idv = $('aEmail').value.trim(), pass = $('aPass').value;
+  if (!idv || !pass) { $('aErr').textContent = t('e_both'); return; }
   $('aBtn').disabled = true;
   try {
     if (mode === 'signup') {
-      const name = $('aName').value.trim(), phone = $('aPhone').value.trim();
+      const name = $('aName').value.trim(), phone = $('aPhone').value.trim(), uname = normU($('aUser').value), email = idv.toLowerCase();
       if (!name || !phone) { $('aErr').textContent = t('e_np'); return; }
       if (!okPhone(phone)) { $('aErr').textContent = t('e_phone10'); return; }
-      pendingProfile = {name, phone};
+      if (!email.includes('@')) { $('aErr').textContent = t('e_email'); return; }
+      if (!(await checkU(uname, $('aErr')))) return;
+      pendingProfile = {name, phone, username:uname};
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      await setDoc(doc(db, 'users', cred.user.uid), {name, phone, email, joined:today()});
-      if (me && me.uid === cred.user.uid) { me.name = name; me.phone = phone; if (location.hash !== '#dashboard') location.hash = 'dashboard'; }
+      await saveProfile(cred.user.uid, email, name, phone, uname, '', today());
+      if (me && me.uid === cred.user.uid) { me.name = name; me.phone = phone; me.username = uname; userMenu(); if (location.hash !== '#dashboard') location.hash = 'dashboard'; }
     } else {
+      const email = await toEmail(idv);
+      if (!email) { $('aErr').textContent = t('e_no_user'); return; }
       await signInWithEmailAndPassword(auth, email, pass);
     }
     $('authForm').reset();
@@ -294,14 +326,41 @@ $('authForm').addEventListener('submit', async e => { e.preventDefault();
   finally { $('aBtn').disabled = false; }
 });
 $('profForm').addEventListener('submit', async e => { e.preventDefault();
-  const name = $('pName').value.trim(), phone = $('pPhone').value.trim();
+  const name = $('pName').value.trim(), phone = $('pPhone').value.trim(), uname = normU($('pUser').value);
   if (!name || !phone) { $('pErr').textContent = t('e_np'); return; }
   if (!okPhone(phone)) { $('pErr').textContent = t('e_phone10'); return; }
+  if (!(await checkU(uname, $('pErr')))) return;
+  $('pErr').textContent = '';
   const first = !me.phone;
-  try { await setDoc(doc(db, 'users', me.uid), {name, phone, email:me.email, joined:me.joined || today()}); me.name = name; me.phone = phone; userMenu();
+  try { await saveProfile(me.uid, me.email, name, phone, uname, me.username || '', me.joined || today());
+    me.name = name; me.phone = phone; me.username = uname; userMenu();
     if (first) location.hash = 'dashboard'; else { toast(t('acc_saved')); $('rPhone').value = phone; } }
-  catch (err) { $('pErr').textContent = t('e_generic'); }
+  catch (err) { console.error('Profile save failed:', err?.code, err); $('pErr').textContent = t('e_generic'); }
 });
+
+/* ---------- password: change, set (Google accounts), reset by email ---------- */
+const hasPw = () => (auth.currentUser?.providerData || []).some(p => p.providerId === 'password');
+function pwSetup(show) {
+  $('pwForm').hidden = !show; if (!show) return;
+  const pw = hasPw();
+  $('pwCurL').hidden = !pw; $('pwMail').hidden = !pw;
+  $('pwH').textContent = t(pw ? 'pw_change' : 'pw_set'); $('pwP').textContent = t(pw ? 'pw_change_p' : 'pw_set_p'); $('pwBtn').textContent = t(pw ? 'pw_change' : 'pw_set');
+  $('pwCur').value = ''; $('pwNew').value = ''; $('pwErr').textContent = '';
+}
+$('pwForm').addEventListener('submit', async e => { e.preventDefault();
+  const cur = $('pwCur').value, nw = $('pwNew').value, u = auth.currentUser, pw = hasPw();
+  if (nw.length < 6) { $('pwErr').textContent = t('e_weak'); return; }
+  if (pw && !cur) { $('pwErr').textContent = t('e_pw_cur'); return; }
+  $('pwBtn').disabled = true;
+  try {
+    if (pw) { await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, cur)); await updatePassword(u, nw); }
+    else await linkWithCredential(u, EmailAuthProvider.credential(u.email, nw));
+    toast(t('pw_done')); pwSetup(true);
+  } catch (err) { const c = err?.code || ''; console.error('Password change failed:', c, err);
+    $('pwErr').textContent = /wrong-password|invalid-credential/.test(c) ? t('e_pw_cur') : /requires-recent-login/.test(c) ? t('e_relogin') : authErr(err); }
+  finally { $('pwBtn').disabled = false; }
+});
+$('pwMail').onclick = async () => { try { await sendPasswordResetEmail(auth, me.email); toast(t('reset_sent')); } catch (err) { $('pwErr').textContent = authErr(err); } };
 
 /* ---------- picking a service from anywhere ---------- */
 let pick = '', pickProd = '';
@@ -417,7 +476,7 @@ function admin() {
     const dig = String(r.phone || '').replace(/\D/g, ''), wa = dig.length === 10 ? '91' + dig : dig;
     return `<tr><td>${esc(r.at)}</td><td><b>${esc(r.name)}</b>${r.guest ? `<span class="tag">${esc(t('guest'))}</span>` : ''}<br><a href="tel:${esc(dig)}">${esc(r.phone)}</a> · <a href="https://wa.me/${esc(wa)}">WhatsApp</a></td><td>${svc}</td><td>${esc(r.desc) || '—'}<br><span class="note">${meta}</span></td><td><select data-id="${esc(r.id)}" aria-label="Status">${t('st').map((s, i) => `<option value="${i}" ${i === r.st ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></td></tr>`; }).join('') || `<tr><td colspan="5" class="note">${esc(t('no_res'))}</td></tr>`;
   const cnt = uid => allReqs.filter(r => r.uid === uid).length;
-  $('uBody').innerHTML = users.map(u => `<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.phone)}</td><td>${esc(u.email)}</td><td>${cnt(u.id)}</td><td>${esc(u.joined)}</td></tr>`).join('');
+  $('uBody').innerHTML = users.map(u => `<tr><td><b>${esc(u.name)}</b>${u.username ? `<br><span class="note">@${esc(u.username)}</span>` : ''}</td><td>${esc(u.phone)}</td><td>${esc(u.email)}</td><td>${cnt(u.id)}</td><td>${esc(u.joined)}</td></tr>`).join('');
   if (atab === 'cat') catAdmin();
   if (atab === 'info') infoForm();
 }
