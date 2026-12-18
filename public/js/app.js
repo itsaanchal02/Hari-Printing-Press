@@ -146,8 +146,8 @@ function renderInfo() {
   $('iPay').textContent = i.pay;
   $('iPhone').href = 'tel:+' + dig(i.phone); $('iWa').href = $('waFloat').href = 'https://wa.me/' + waNum(i.wa) + '?text=' + encodeURIComponent(t('wa_text'));
   const av = $('iAv'); av.textContent = '';
-  if (i.ownerImg) { const im = new Image(); im.src = i.ownerImg; im.alt = i.owner; av.append(im); }
-  else av.textContent = String(i.owner || '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+  { const im = new Image(); im.src = i.ownerImg || 'img/owner-face.jpg'; im.alt = i.owner; av.append(im); }
+  $('iOwnerPhoto').src = i.ownerImg || 'img/owner.jpg'; $('iOwnerPhoto').alt = i.owner;
   $('iShop').hidden = !i.shopImg; if (i.shopImg) $('iShop').src = i.shopImg;
   const tel = 'tel:+' + dig(i.phone);
   $('iStripLink').href = $('iFootTel').href = $('ctaCall').href = tel; $('iCtaPhone').textContent = i.phone;
