@@ -116,7 +116,7 @@ onAuthStateChanged(auth, async user => {
   let prof = {};
   try { const s = await getDoc(doc(db, 'users', user.uid)); if (s.exists()) prof = s.data(); } catch (e) {}
   if (!prof.phone && pendingProfile) prof = pendingProfile;
-  me = {uid:user.uid, email:user.email || '', name:prof.name || user.displayName || '', phone:prof.phone || '', photo:user.photoURL || '', admin:isAdm};
+  me = {uid:user.uid, email:user.email || '', name:prof.name || user.displayName || '', phone:prof.phone || '', joined:prof.joined || '', photo:user.photoURL || '', admin:isAdm};
   if (isAdm) {
     unsubs.push(onSnapshot(collection(db, 'requests'), s => { allReqs = s.docs.map(d => ({id:d.id, ...d.data()})); if (location.hash === '#admin') admin(); }));
     unsubs.push(onSnapshot(collection(db, 'users'), s => { users = s.docs.map(d => ({id:d.id, ...d.data()})); if (location.hash === '#admin') admin(); }));
@@ -168,9 +168,10 @@ function userMenu() {
   const first = (me.name || me.email).split(/[\s@]/)[0];
   box.innerHTML = `<button type="button" class="ubtn" id="ubtn" aria-haspopup="menu" aria-expanded="false"><span class="uav">${av}</span><span class="uname">${esc(first)}</span><svg class="uchev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="umenu" id="umenu" role="menu" hidden>
-      <div class="uhead"><span class="uav big">${av}</span><div><b>${esc(me.name || first)}</b><small>${esc(t(me.admin ? 'role_admin' : 'role_cust'))}</small><span class="umail">${esc(me.email)}</span></div></div>
-      <a role="menuitem" href="${me.admin ? '#admin' : '#dashboard'}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>${esc(t(me.admin ? 'n_admin' : 'n_account'))}</a>
-      ${me.admin ? '' : `<a role="menuitem" href="#profile"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>${esc(t('edit_prof'))}</a>`}
+      <div class="uhead"><span class="uav big">${av}</span><div><b>${esc(me.name || first)}</b><span class="umail">${esc(me.email)}</span></div></div>
+      ${me.admin ? `<a role="menuitem" href="#admin"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>${esc(t('n_admin'))}</a>`
+        : `<a role="menuitem" href="#profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>${esc(t('n_account'))}</a>
+      <a role="menuitem" href="#dashboard"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>${esc(t('my_reqs'))}</a>`}
       <hr>
       <button type="button" role="menuitem" class="uout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 17l-5-5 5-5M5 12h11M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg>${esc(t('n_logout'))}</button>
     </div>`;
@@ -208,7 +209,9 @@ function route() {
   const needAuth = ['dashboard', 'admin', 'profile'].includes(h);
   if (needAuth && !authReady) { show('wait'); return; }
   if (h === 'login' || h === 'signup') { if (me) { location.hash = me.admin ? 'admin' : 'dashboard'; return; } show('auth'); setMode(h); scrollTo(0, 0); return; }
-  if (h === 'profile') { if (!me) { location.hash = 'login'; return; } show('profile'); $('pName').value = me.name || ''; $('pPhone').value = me.phone || ''; scrollTo(0, 0); return; }
+  if (h === 'profile') { if (!me) { location.hash = 'login'; return; } if (me.admin) { location.hash = 'admin'; return; } show('profile'); const ed = !!me.phone;
+    $('prKick').hidden = ed; $('prH').textContent = t(ed ? 'n_account' : 'pr_h'); $('prP').textContent = t(ed ? 'pr_edit_p' : 'pr_p'); $('prBtn').textContent = t(ed ? 'save' : 'pr_btn'); $('prMail').textContent = me.email || ''; $('pErr').textContent = '';
+    $('pName').value = me.name || ''; $('pPhone').value = me.phone || ''; scrollTo(0, 0); return; }
   if (h === 'dashboard') { if (!me) { location.hash = 'login'; return; } if (me.admin) { location.hash = 'admin'; return; } if (!me.phone) { location.hash = 'profile'; return; } show('dash'); dash(); scrollTo(0, 0); return; }
   if (h === 'admin') { if (!me || !me.admin) { location.hash = 'login'; return; } show('admin'); admin(); scrollTo(0, 0); return; }
   if (h.startsWith('cat-')) { const c = catsWithItems().find(x => x.id === h.slice(4)); if (c) { show('prod'); prodPage(c); return; } if (!catLoaded) { show('wait'); return; } }
@@ -269,7 +272,9 @@ $('profForm').addEventListener('submit', async e => { e.preventDefault();
   const name = $('pName').value.trim(), phone = $('pPhone').value.trim();
   if (!name || !phone) { $('pErr').textContent = t('e_np'); return; }
   if (!okPhone(phone)) { $('pErr').textContent = t('e_phone10'); return; }
-  try { await setDoc(doc(db, 'users', me.uid), {name, phone, email:me.email, joined:today()}); me.name = name; me.phone = phone; userMenu(); location.hash = 'dashboard'; }
+  const first = !me.phone;
+  try { await setDoc(doc(db, 'users', me.uid), {name, phone, email:me.email, joined:me.joined || today()}); me.name = name; me.phone = phone; userMenu();
+    if (first) location.hash = 'dashboard'; else { toast(t('acc_saved')); $('rPhone').value = phone; } }
   catch (err) { $('pErr').textContent = t('e_generic'); }
 });
 

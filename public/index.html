@@ -188,13 +188,14 @@
 
 <!-- COMPLETE PROFILE (after Google sign-in) -->
 <section class="view" id="v-profile"><div class="wrap" style="max-width:520px;padding:56px 20px 80px">
-  <span class="kick" data-i18n="pr_kick">One last step</span><h2 data-i18n="pr_h">Your name and mobile number</h2>
-  <p class="note" data-i18n="pr_p">We need your mobile number to call you about your orders.</p>
+  <span class="kick" id="prKick" data-i18n="pr_kick">One last step</span><h2 id="prH" data-i18n="pr_h">Your name and mobile number</h2>
+  <p class="note" id="prP" data-i18n="pr_p">We need your mobile number to contact you about your orders.</p>
   <form class="box" id="profForm" novalidate style="display:grid;gap:14px">
+    <label>Email<span id="prMail" class="note" style="font-weight:500;font-size:15px"></span></label>
     <label><span data-i18n="f_name">Full name</span><input id="pName" autocomplete="name"></label>
     <label><span data-i18n="mobile">Mobile</span><input id="pPhone" type="tel" inputmode="numeric" autocomplete="tel"></label>
     <p class="err" id="pErr"></p>
-    <button type="submit" data-i18n="pr_btn">Save and continue</button>
+    <button type="submit" class="accent" id="prBtn" data-i18n="pr_btn">Save and continue</button>
   </form>
 </div></section>
 
